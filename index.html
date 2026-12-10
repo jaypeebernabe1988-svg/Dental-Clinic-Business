@@ -213,6 +213,11 @@ const CONSENTS={
    Leave it as null to save on each device only. You can also paste it in Owner > Settings to test on one device. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyB-Lc_WQSiCT4dDqEkL3WFhFOl6Lw9nWzo",authDomain:"dental-clinic-business.firebaseapp.com",projectId:"dental-clinic-business",storageBucket:"dental-clinic-business.firebasestorage.app",messagingSenderId:"56122619485",appId:"1:56122619485:web:afcce46a044e823514bfb4",measurementId:"G-KL9SCNQQ9L"};
 const LSK='dentalbiz-data';
+/* DEMO LOGIN: used only when Firebase is not connected. Sample accounts, password demo123. */
+const DEMO_PW='demo123';
+/* Show the sample accounts on the Firebase login screen. Set to false when the clinic uses the app for real. */
+const SHOW_SAMPLE_ACCOUNTS=true;
+const DEMO=[{email:'owner@demo.ph',role:'owner',name:'Dr. Maria Santos',label:'Owner'},{email:'desk@demo.ph',role:'desk',name:'Carlo Diaz',label:'Front desk',staffId:'st4'},{email:'dentist@demo.ph',role:'dentist',name:'Dr. Paolo Reyes',label:'Dentist',staffId:'st1'},{email:'patient@demo.ph',role:'patient',name:'Ana Reyes',label:'Patient',patientId:'pt0'}];
 const COLS=['procs','staff','patients','bookings','sales','products','attendance','expenses','plans','claims','notes','images','consents','steril','stocklog','settings','busy','pay','users'];
 const ROLES={patient:['Patient',['phome','book']],dentist:['Dentist',['myday','patients']],desk:['Front desk',['schedule','pos','patients','messages','hmo','inventory']],admin:['Owner',['dash','schedule','pos','patients','messages','hmo','staff','payroll','procs','inventory','expenses','reports','settings']]};
 const VIEWS={dash:'Dashboard',schedule:'Schedule',pos:'Billing',patients:'Patients',messages:'Messages',hmo:'HMO claims',staff:'Staff',payroll:'Payroll',procs:'Procedures',inventory:'Inventory',expenses:'Expenses',reports:'Reports',settings:'Settings',myday:'My day',phome:'My account',book:'Book a visit'};
@@ -428,8 +433,9 @@ function vSettings(){const B=SET(),fb=(()=>{try{return localStorage.getItem('den
   <section><h3>Owner PIN</h3><p class="sample" style="margin:0">When set, the Dentist, Front desk and Owner tabs ask for the PIN, so patients using the booking link only see the patient portal. This is a simple lock, not full security.</p>
    <div class="two"><label>New PIN<input type="password" inputmode="numeric" id="s-pin" autocomplete="new-password"></label></div>
    <div class="acts" style="justify-content:flex-start"><button class="btn" data-act="setPin">${B.pin?'Change PIN':'Set PIN'}</button>${B.pin?'<button class="btn bad" data-act="clearPin">Remove PIN</button>':''}</div></section>
+  ${db&&authRole==='owner'?`<section><h3>Sample accounts</h3><p class="sample" style="margin:0">Makes demo logins for the sample clinic: ${DEMO.filter(a=>a.role!=='owner').map(a=>esc(a.label)+' '+a.email).join(', ')}. Password for all: ${DEMO_PW}. Load the sample clinic first. Before real patients use the app, delete these in Firebase Authentication and set SHOW_SAMPLE_ACCOUNTS to false.</p><div class="acts" style="justify-content:flex-start"><button class="btn" data-act="seedAgain">Load sample clinic</button><button class="btn pri" data-act="makeSamples">Make sample accounts</button></div></section>`:''}
   <section><h3>Patient privacy</h3><p class="sample" style="margin:0">Dental records are sensitive personal information under the Data Privacy Act. Set a PIN, only give the Firebase link to your staff, ask every patient to agree to the privacy notice (the booking form and patient form do this), and download a backup regularly.</p></section>
-  <section><h3>Where your data is saved</h3><p style="margin:0"><b>${esc(where)}</b></p>${authUser?`<p class="sample" style="margin:0">Signed in as ${esc(authUser.email)} (${esc(authRole)}). Access is controlled by the Firestore security rules.</p>`:''}
+  <section><h3>Where your data is saved</h3><p style="margin:0"><b>${esc(where)}</b></p>${authUser?`<p class="sample" style="margin:0">Signed in as ${esc(authUser.email)} (${esc(authRole)}).${db?' Access is controlled by the Firestore security rules.':' Demo login: the sample accounts only work while Firebase is not connected.'}</p>`:''}
    ${mode==='local'?`<p class="sample" style="margin:0">On this device only, bookings made on patients' phones do not reach the front desk. Fix it for free with Firebase (Spark plan): create a project at console.firebase.google.com, add a Web app, turn on Cloud Firestore, then paste the config below. To make it work for everyone, also paste it into FIREBASE_CONFIG at the top of index.html.</p>`:''}
    <label>Firebase web config<textarea id="s-fb" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'>${esc(fb)}</textarea></label>
    <div class="acts" style="justify-content:flex-start"><button class="btn" data-act="fbSave">Connect</button>${fb?'<button class="btn bad" data-act="fbClear">Disconnect</button>':''}</div></section>
@@ -488,7 +494,7 @@ function render(){
   if(mode==='loading'){m.innerHTML='<p>Loading the clinic…</p>';return}
   if(mode==='error'){m.innerHTML=`<div class="empty">Saved data could not be loaded. Check your connection, then open the page again.${authMsg?'<br><small>'+esc(authMsg)+'</small>':''}</div>`;return}
   if((mode==='live'||mode==='local')&&!blank&&!S.staff.length&&!S.procs.length&&role!=='patient'&&(!authRole||authRole==='owner')){m.innerHTML=vEmpty();return}
-  const banner=mode==='local'&&role!=='patient'?'<p class="sample">Saved on this device only. To share one database with the front desk and patients\' phones, set up free sync in Owner › Settings.</p>':(S.staff.some(s=>s.sample)?'<p class="sample">Sample clinic data; all names and figures are made up.</p>':'');
+  const banner=mode==='local'&&authRole&&role!=='patient'?'<p class="sample">Demo clinic: sample data, saved on this device only. All names and figures are made up.</p>':mode==='local'&&role!=='patient'?'<p class="sample">Saved on this device only. To share one database with the front desk and patients\' phones, set up free sync in Owner › Settings.</p>':(S.staff.some(s=>s.sample)?'<p class="sample">Sample clinic data; all names and figures are made up.</p>':'');
   m.innerHTML=banner+VFN[view]();
   if(view==='patients'&&!cur){const s=$('#pq');if(s&&qFocus){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}
 }
@@ -781,25 +787,53 @@ async function afterAuth(u){authUser=u||null;if(u)loginTab='in';if(!u){authRole=
   if(authRole==='dentist')me=myUser.staffId||'';
   if(authRole==='patient')view=location.hash==='#book'?'book':'phome';
   mode='loading';render();listen(colsFor(authRole))}
-function vLogin(){const up=loginTab==='up';return `<div class="card" style="max-width:560px;margin:auto"><h2 style="margin-bottom:12px">${up?'Create an account':'Sign in'}</h2>
+function vDemoLogin(){return `<div class="card" style="max-width:560px;margin:auto"><h2 style="margin-bottom:12px">Sign in</h2>
+  ${authMsg?`<p class="warn">${esc(authMsg)}</p>`:''}
+  <div class="two"><label>Email<input type="email" id="a-email" autocomplete="username"></label><label>Password<input type="password" id="a-pass" autocomplete="current-password"></label></div>
+  <div class="acts" style="margin-top:14px"><button class="btn pri" data-act="signIn">Sign in</button></div>
+  <div class="mist" style="margin-top:16px"><h3 style="margin-bottom:4px">Sample accounts</h3><p class="sample" style="margin:0 0 10px">Password for all: <b>${DEMO_PW}</b>. Tap one to sign in.</p>
+  ${DEMO.map(a=>`<button class="alert" data-act="demoPick" data-e="${a.email}"><i style="background:var(--field)"></i><span><b>${esc(a.label)}</b> · ${esc(a.name)}<br><small>${esc(a.email)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>
+  <p class="sample" style="margin:12px 0 0">Demo clinic: sample data saved on this device only. All names and figures are made up.</p></div>`}
+function demoAuth(acc){try{acc?sessionStorage.setItem('dentalbiz-demo',acc.email):sessionStorage.removeItem('dentalbiz-demo')}catch(e){}
+  if(!acc){authUser=null;authRole='';myUser=null;cur='';mode='login';render();return}
+  authUser={uid:'demo-'+acc.role,email:acc.email};myUser={...acc,id:authUser.uid};authRole=acc.role;authMsg='';cur='';
+  const map={owner:'admin',desk:'desk',dentist:'dentist',patient:'patient'};
+  role=map[authRole];view=ROLES[role][1][0];if(authRole==='dentist')me=acc.staffId;
+  if(authRole==='patient')view=location.hash==='#book'?'book':'phome';
+  mode='local';render();scrollTo(0,0)}
+function vLogin(){if(!db)return vDemoLogin();const up=loginTab==='up';return `<div class="card" style="max-width:560px;margin:auto"><h2 style="margin-bottom:12px">${up?'Create an account':'Sign in'}</h2>
   <div class="tabs"><button class="chip" data-act="loginTab" data-t="in" aria-pressed="${!up}">Sign in</button><button class="chip" data-act="loginTab" data-t="up" aria-pressed="${up}">Create account</button></div>
   ${authMsg?`<p class="warn">${esc(authMsg)}</p>`:''}
   ${up?`<label>I am a<select id="a-kind"><option value="patient">Patient</option><option value="staff">Clinic staff (dentist or front desk)</option></select></label><div class="two" style="margin-top:10px"><label>Full name<input id="a-name" autocomplete="name"></label><label>Mobile number<input id="a-phone" inputmode="tel" autocomplete="tel"></label><label>Birthday<input type="date" id="a-bday"></label></div>`:''}
   <div class="two" style="margin-top:10px"><label>Email<input type="email" id="a-email" autocomplete="email"></label><label>Password<input type="password" id="a-pass" autocomplete="${up?'new-password':'current-password'}"></label></div>
   ${up?`<label class="ck" style="margin-top:12px"><input type="checkbox" id="a-agree"> I agree that the clinic may collect and use my personal and health information for my dental care, following the Data Privacy Act of 2012.</label>`:''}
   <div class="acts" style="margin-top:14px">${up?'':'<button class="btn l" data-act="forgot">Forgot password?</button>'}<button class="btn pri" data-act="${up?'signUp':'signIn'}">${up?'Create account':'Sign in'}</button></div>
-  <p class="sample" style="margin:12px 0 0">Staff accounts can be used after the clinic owner approves them.</p></div>`}
+  <p class="sample" style="margin:12px 0 0">Staff accounts can be used after the clinic owner approves them.</p>
+  ${SHOW_SAMPLE_ACCOUNTS&&!up?`<div class="mist" style="margin-top:16px"><h3 style="margin-bottom:4px">Sample accounts</h3><p class="sample" style="margin:0 0 10px">For demos. Password for all: <b>${DEMO_PW}</b>. Tap one to sign in.</p>${DEMO.filter(a=>a.role!=='owner').map(a=>`<button class="alert" data-act="demoPick" data-e="${a.email}"><i style="background:var(--field)"></i><span><b>${esc(a.label)}</b> · ${esc(a.name)}<br><small>${esc(a.email)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:''}</div>`}
 function vPending(){return `<div class="empty" style="max-width:560px;margin:auto"><h2 style="margin-bottom:8px">Waiting for approval</h2><p>Your staff account (${esc(authUser&&authUser.email||'')}) is waiting for the clinic owner to approve it in Owner › Staff.</p><div class="acts" style="justify-content:center"><button class="btn" data-act="signOut">Sign out</button><button class="btn pri" data-act="recheck">Check again</button></div></div>`}
 Object.assign(A,{
   loginTab:d=>{loginTab=d.t;authMsg='';render()},
-  signIn:async()=>{const e=V('a-email'),pw=$('#a-pass').value;if(!e||!pw)return toast('Enter your email and password');try{await firebase.auth().signInWithEmailAndPassword(e,pw)}catch(err){authMsg=authErr(err);render()}},
+  signIn:async()=>{const e=V('a-email'),pw=$('#a-pass').value;if(!e||!pw)return toast('Enter your email and password');if(!db){const a=DEMO.find(x=>x.email===e.toLowerCase());if(!a||pw!==DEMO_PW){authMsg='Wrong email or password.';render();return}return demoAuth(a)}try{await firebase.auth().signInWithEmailAndPassword(e,pw)}catch(err){authMsg=authErr(err);render()}},
   signUp:async()=>{const kind=V('a-kind'),name=V('a-name'),phone=V('a-phone'),email=V('a-email'),pw=$('#a-pass').value,bday=V('a-bday');if(!name||!email||pw.length<6)return toast('Enter your name, email and a password of at least 6 characters');if(!C('a-agree'))return toast('Please agree to the privacy notice');
     signingUp=true;try{const cr=await firebase.auth().createUserWithEmailAndPassword(email,pw);const id=cr.user.uid;
       await db.collection('users').doc(id).set(kind==='patient'?{id,role:'patient',name,phone,email,patientId:id}:{id,role:'pending',name,phone,email});
       if(kind==='patient')await db.collection('patients').doc(id).set({id,uid:id,name,phone,email,bday,conds:[],allergies:'',since:today(),privacyAt:today(),source:'app'});
       signingUp=false;await afterAuth(cr.user)}catch(err){signingUp=false;authMsg=authErr(err);render()}},
   forgot:async()=>{const e=V('a-email');if(!e)return toast('Type your email first');try{await firebase.auth().sendPasswordResetEmail(e);toast('Password reset email sent')}catch(err){toast(authErr(err))}},
-  signOut:async()=>{try{await firebase.auth().signOut()}catch(e){}},
+  signOut:async()=>{if(!db)return demoAuth(null);try{await firebase.auth().signOut()}catch(e){}},
+  demoPick:async d=>{if(!db)return demoAuth(DEMO.find(x=>x.email===d.e));try{await firebase.auth().signInWithEmailAndPassword(d.e,DEMO_PW)}catch(err){authMsg=(err&&['auth/invalid-credential','auth/user-not-found','auth/invalid-login-credentials'].includes(err.code))?'This sample account has not been made yet. The owner can make it in Owner › Settings › Sample accounts.':authErr(err);render()}},
+  makeSamples:async(d,el)=>{const need=DEMO.filter(a=>a.role!=='owner');const miss=need.filter(a=>a.staffId?!get('staff',a.staffId):!get('patients',a.patientId));if(miss.length)return toast('Load the sample clinic first.');
+    el.disabled=true;el.textContent='Making accounts…';let cfg=FIREBASE_CONFIG;if(!cfg){try{cfg=JSON.parse(localStorage.getItem('dentalbiz-fb')||'null')}catch(e){}}
+    const h=firebase.apps.find(a=>a.name==='helper')||firebase.initializeApp(cfg,'helper');const ha=h.auth(),hd=h.firestore();const done=[];
+    try{for(const a of need){let cred;try{cred=await ha.createUserWithEmailAndPassword(a.email,DEMO_PW)}catch(e){if(e&&e.code==='auth/email-already-in-use')cred=await ha.signInWithEmailAndPassword(a.email,DEMO_PW);else throw e}
+        const id=cred.user.uid;const ex=await hd.collection('users').doc(id).get();
+        if(!ex.exists)await hd.collection('users').doc(id).set(a.role==='patient'?{id,role:'patient',name:a.name,phone:'',email:a.email,patientId:id}:{id,role:'pending',name:a.name,phone:'',email:a.email});
+        await ha.signOut();
+        if(a.role==='patient'){await db.collection('users').doc(id).update({patientId:a.patientId});const p=get('patients',a.patientId);await save('patients',{...p,uid:id});for(const c of ['bookings','sales','plans'])for(const o of S[c].filter(x=>x.patientId===p.id))await save(c,o)}
+        else await db.collection('users').doc(id).update({role:a.role,staffId:a.staffId});
+        done.push(a.label)}
+      toast('Sample accounts ready: '+done.join(', '))}catch(e){toast('Stopped: '+authErr(e))}
+    try{await ha.signOut()}catch(e){}render()},
   recheck:()=>afterAuth(firebase.auth().currentUser),
   editUser:d=>{const u=get('users',d.id);modal('App account',`<p style="margin:0"><b>${esc(u.name)}</b> · ${esc(u.email)}</p><div class="two"><label>Access<select id="u-role">${[['pending','No access yet'],['desk','Front desk'],['dentist','Dentist'],['owner','Owner']].map(([k,l])=>`<option value="${k}"${u.role===k?' selected':''}>${l}</option>`).join('')}</select></label><label>Staff record<select id="u-st">${opts(sorted(S.staff),u.staffId||'','Not linked')}</select></label></div><p class="sample" style="margin:0">Dentists must be linked to their staff record to see their patients and clock in.</p><div class="acts"><button class="btn pri" data-act="saveUser" data-id="${u.id}">Save</button></div>`)},
   saveUser:async d=>{const u=get('users',d.id),r=V('u-role'),st=V('u-st');if(r==='dentist'&&!st)return toast('Choose the dentist\'s staff record');close();await save('users',{...u,role:r,staffId:st});toast('Access updated')},
@@ -818,7 +852,7 @@ Object.assign(A,{
   let had=false;try{const d=JSON.parse(localStorage.getItem(LSK)||'null');if(d){had=true;COLS.forEach(c=>{if(Array.isArray(d[c]))S[c]=d[c]})}}catch(e){}
   if(!had){const d=sample();COLS.forEach(c=>S[c]=d[c]||[])}
   if(!S.pay.length&&S.staff.some(x=>'rate' in x))S.pay=S.staff.map(x=>({id:x.id,rate:x.rate||0,daily:x.daily||0}));
-  mergePay();
+  mergePay();persist();let da=null;try{da=DEMO.find(x=>x.email===sessionStorage.getItem('dentalbiz-demo'))}catch(e){}demoAuth(da);return;
   mode='local';persist();render()})();
 }
 </script>
