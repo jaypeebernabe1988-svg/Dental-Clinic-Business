@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Clinic Business</title>
+<meta name="claude:search" content="A connected dental clinic app: a patient portal for online booking, balances and recall reminders; a dentist app with the day's patients, dental chart (odontogram), treatment notes, x-rays and signed consent forms; a front desk with schedule, billing, HMO claims and installment plans; and an owner dashboard with revenue, staff commission, payroll, inventory with expiry and sterilization log, expenses and reports. Teal and white clinic design.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for a small dental clinic: clean, calm, reassuring
+   IDEA the clinic's appointment book and the patient's dental chart
+   COLOUR white ground, deep teal header field, aqua mist panels, coral accent for requests and alerts
+   TYPE Lexend for headings and figures, Figtree for text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1717);--ink:light-dark(#10302f,#e3f1f0);--mute:light-dark(#557271,#97b3b1);--line:light-dark(#d5e6e4,#21393a);--field:light-dark(#0f6b6b,#0d4d4d);--mist:light-dark(#ebf6f5,#112424);--card:light-dark(#ffffff,#0f1f1f);--acc:light-dark(#e2694f,#f29a85);--bad:light-dark(#c0392b,#ff8a7a);--good:light-dark(#1f8a5b,#6fd3a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Figtree,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(18px,3vw,36px);padding-inline:max(4vw,16px)}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--field);color:#fff;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:44px;height:44px;flex:none}
+.brand h1{font-size:clamp(22px,3vw,28px)}
+.brand small{display:block;opacity:.85;font-size:14px}
+.roles{display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
+.roles:empty{display:none}
+.roles button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px;font-weight:600}
+.roles button[aria-pressed=true]{background:#fff;color:#0d4d4d}
+.roles button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding-inline:max(4vw,16px)}
+nav button{flex:none;border:0;background:none;padding:14px 12px;min-height:48px;cursor:pointer;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+.badge{background:var(--acc);color:#fff;border-radius:9px;font-size:13px;padding:0 7px;margin-left:6px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:clamp(24px,3vw,32px);margin-right:auto}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.tooth:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--field);border-color:var(--field);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.bad{color:var(--bad)}
+.btn.sm{min-height:36px;padding:5px 10px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;min-height:44px;width:100%;font-weight:400;color:var(--ink)}
+textarea{resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mist{background:var(--mist);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--mist);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-family:Lexend,sans-serif;font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--mist)}
+tr.sum td{font-weight:700;border-top:2px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;background:var(--mist);color:var(--mute)}
+.pill.req{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
+.pill.ok{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.alg{display:inline-block;color:var(--bad);font-weight:700;font-size:14px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(40px,6vw,60px);line-height:1.02;font-family:Lexend,sans-serif;font-weight:600}
+.alert{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;min-height:56px}
+.alert>i{width:10px;height:10px;border-radius:5px;flex:none}.alert>span:nth-child(2){flex:1}
+.bars{display:flex;align-items:flex-end;gap:4px;height:140px;margin-top:10px}
+.bars i{flex:1;background:var(--field);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+.bars i.t{background:var(--acc)}
+.day{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.day time{font-family:Lexend,sans-serif;font-size:20px;white-space:nowrap}
+.day p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:600px){.day li{grid-template-columns:minmax(0,1fr) auto}.day time{grid-column:1/-1;font-size:18px}}
+/* schedule board */
+.board{display:grid;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:75vh}
+.board .hd{position:sticky;top:0;background:var(--mist);z-index:2;padding:10px;font-weight:700;border-bottom:1px solid var(--line);border-left:1px solid var(--line);white-space:nowrap}
+.board .tm{position:relative;border-right:1px solid var(--line)}
+.board .tm span{position:absolute;right:6px;font-size:12px;color:var(--mute);transform:translateY(-50%)}
+.board .colm{position:relative;border-left:1px solid var(--line);cursor:copy;background-image:repeating-linear-gradient(to bottom,transparent 0 87px,var(--line) 87px 88px)}
+.bk{position:absolute;left:4px;right:4px;border-radius:9px;padding:4px 8px;font-size:13px;line-height:1.3;cursor:pointer;overflow:hidden;border:0;text-align:left;color:#fff}
+.bk b{display:block;font-size:14px}
+.bk.requested{background:repeating-linear-gradient(45deg,var(--acc),var(--acc) 8px,color-mix(in srgb,var(--acc) 80%,#fff) 8px 16px)}
+.bk.done{opacity:.55}
+.bk.cancelled,.bk.noshow{display:none}
+/* odontogram */
+.odo{display:grid;gap:6px;overflow-x:auto;padding-bottom:6px}
+.odo .row{display:flex;gap:4px;justify-content:center}
+.odo .half{display:grid;gap:2px;justify-items:center}.odo .half>small{font-size:12px;color:var(--mute)}.odo .half>div{display:flex;gap:2px}
+.odo .mid{width:10px;border-left:2px dashed var(--line);margin:0 4px}
+@media(max-width:760px){.odo .row{flex-direction:column;align-items:center;gap:8px}.odo .mid{display:none}.tooth svg{width:30px;height:36px}}
+.tooth{display:grid;justify-items:center;gap:2px;border:0;background:none;cursor:pointer;padding:2px;border-radius:8px}
+.tooth svg{width:34px;height:40px}
+.tooth small{font-size:12px;color:var(--mute);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumbs button{border:1px solid var(--line);border-radius:12px;padding:0;background:#000;cursor:pointer;overflow:hidden;display:grid}
+.thumbs img{width:100%;height:120px;object-fit:cover;display:block}
+.thumbs span{background:var(--card);color:var(--ink);font-size:13px;padding:6px 8px;text-align:left}
+canvas.sig{width:100%;height:160px;border:1px dashed var(--mute);border-radius:12px;background:#fff;touch-action:none}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3vw,32px)}
+.ov{position:fixed;inset:0;background:rgba(6,25,25,.5);z-index:20;display:grid;place-items:center;padding:12px}
+.ov[hidden]{display:none}
+.dlg{background:var(--bg);border-radius:18px;width:min(600px,100%);max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dlg header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dlg h3{font-size:22px}
+.warn{color:var(--bad);font-size:14px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .l{margin-right:auto}
+.rowacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+pre.rcpt{font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--mist);padding:14px;border-radius:12px;white-space:pre-wrap;margin:0}
+.doc{background:#fff;color:#111;border-radius:12px;padding:16px;border:1px solid var(--line);white-space:pre-wrap;font-size:15px}
+.doc img{max-width:260px;display:block;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;margin:0;min-width:0}
+legend{font-weight:700;padding:0 6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px}
+label.ck{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:15px}
+.ck input{width:20px;min-height:20px;flex:none;margin-top:2px}
+.set{display:grid;gap:12px;max-width:760px}
+.set section{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.set h3{font-size:19px}
+.hero{background:var(--field);color:#fff;border-radius:20px;padding:20px}
+.hero p{color:#dff2f0}
+.cartl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cartl .q{display:flex;gap:4px;align-items:center}
+.cartl input{min-height:34px;padding:4px 8px;max-width:120px}
+.tot{display:flex;justify-content:space-between;padding:4px 0}
+.tot.big2{font-family:Lexend,sans-serif;font-size:26px;font-weight:600;border-top:2px solid var(--line);padding-top:10px;margin-top:6px}
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.svc{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;min-height:64px}
+.svc b{display:block}.svc span{color:var(--mute);font-size:14px}
+code.lnk{display:block;word-break:break-all;background:var(--mist);padding:8px 10px;border-radius:10px;font-size:14px}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static!important;background:none!important;display:block!important;padding:0!important}#modal .dlg{box-shadow:none;max-height:none;width:auto;padding:0}#modal header,#modal .acts{display:none!important}pre.rcpt{background:none!important;color:#000}.doc{border:0}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8c-5 0-8 4-8 10 0 5 2 8 3 12 1 5 2 12 5 12 3 0 3-8 6-11 1-1 3-1 4 0 3 3 3 11 6 11 3 0 4-7 5-12 1-4 3-7 3-12 0-6-3-10-8-10-4 0-6 2-10 2S18 8 14 8z" fill="#fff"/><path d="M13 14c2-1 5-1 7 1" fill="none" stroke="#7fd0c9" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div><h1 id="bname">Dental Clinic Business</h1><small>Patient · dentist · front desk · owner</small></div>
+  </div>
+  <div class="roles" id="roles" role="group" aria-label="View as"></div>
+</header>
+<nav id="nav" class="scroll" aria-label="Sections"></nav>
+<main id="main" class="band"><p>Loading the clinic…</p></main>
+<div id="modal" class="ov" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=n=>{n=Math.round(+n||0);return (n<0?'−₱':'₱')+Math.abs(n).toLocaleString('en-PH')};
+const pad=n=>String(n).padStart(2,'0');
+const pad6=n=>String(n).padStart(6,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const addMonths=(s,n)=>{const d=pd(s);const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return ymd(d)};
+const toMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+const toHM=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const fmtT=t=>{let m=toMin(t),h=Math.floor(m/60);const ap=h>=12?'PM':'AM';return (h%12||12)+':'+pad(m%60)+' '+ap};
+const fmtD=s=>s?pd(s).toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}):'';
+const fmtDL=s=>s?pd(s).toLocaleDateString('en-PH',{month:'long',day:'numeric',year:'numeric'}):'';
+const fmtM=m=>pd(m+'-01').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>ymd(new Date());
+const nowHM=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
+const digits=s=>String(s||'').replace(/\D/g,'');
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#0f6b6b';
+const age=b=>{if(!b)return '';const d=pd(b),t=new Date();let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+
+const OPEN=9*60,CLOSE=18*60,SLOT=30,ROW=44;
+const SLOTS=[];for(let t=OPEN;t<CLOSE;t+=SLOT)SLOTS.push(toHM(t));
+const CHAIRS=['Chair 1','Chair 2','Chair 3'];
+const PAY=['Cash','GCash','Maya','Card','Bank transfer'];
+const HMOS=['Maxicare','Intellicare','MediCard','PhilCare','Avega','Cocolife','Other'];
+const COLORS=['#0f6b6b','#4f6fd6','#8a56a8','#5f7f1f','#2f7fa8','#9a6a3a'];
+const ECATS=['Rent','Utilities','Dental supplies','Lab fees','Payroll','Marketing','Equipment and repairs','Taxes and permits','Other'];
+const ICATS=['Anesthesia','Restorative','Disposables','Infection control','Ortho','Retail','Other'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const CONDS=['High blood pressure','Heart disease','Diabetes','Bleeding disorder','Taking blood thinners','Asthma','Pregnant','Hepatitis','Epilepsy','Recent surgery'];
+const DISCS=[['None',0],['Senior citizen',20],['PWD',20],['Promo',10]];
+const TST={ok:['Healthy','#ffffff'],car:['Caries','#e2694f'],fil:['Filled','#4f8fd6'],rct:['Root canal','#9b6ad6'],cro:['Crown','#d6a72f'],brg:['Bridge','#7c8f2e'],imp:['Implant','#1f8a5b'],ext:['For extraction','#c0392b'],mis:['Missing','#b4bfbe']};
+const ADULT=[[18,17,16,15,14,13,12,11],[21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41],[31,32,33,34,35,36,37,38]];
+const KID=[[55,54,53,52,51],[61,62,63,64,65],[85,84,83,82,81],[71,72,73,74,75]];
+const CONSENTS={
+ general:['General treatment','I, {name}, agree to the dental examination and treatment explained to me by {dentist}. The procedure, its benefits, risks and other options were explained in words I understand, and my questions were answered. I gave my complete and true medical history. I understand that results cannot be guaranteed and that I may stop treatment at any time.'],
+ extraction:['Tooth extraction','I, {name}, agree to the extraction of tooth/teeth {teeth} by {dentist}. I understand the possible risks: pain, swelling, bleeding, infection or dry socket, numbness of the lip, chin or tongue that is usually temporary, injury to nearby teeth or fillings, and in upper teeth an opening into the sinus. I will follow the after-care instructions given to me.'],
+ rct:['Root canal treatment','I, {name}, agree to root canal treatment of tooth/teeth {teeth} by {dentist}. I understand it may take several visits, that an instrument may separate in the canal, that the tooth may still need a crown, and that in some cases the treatment can fail and the tooth may need extraction.'],
+ ortho:['Orthodontic treatment (braces)','I, {name}, agree to orthodontic treatment by {dentist}. I understand the estimated length of treatment and the payment plan, that I must attend monthly adjustments, keep my teeth clean and wear retainers after, and that root shortening, gum problems or relapse can happen.'],
+ surgery:['Oral surgery','I, {name}, agree to oral surgery ({teeth}) by {dentist}. I understand the risks of pain, swelling, bleeding, infection, temporary or rarely permanent numbness, and jaw stiffness, and that I must not drive after sedation.']};
+/* FREE ONLINE SYNC: paste your Firebase web config here (Firebase Spark plan is free) so every phone shares one database.
+   Example: const FIREBASE_CONFIG={apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
+   Leave it as null to save on each device only. You can also paste it in Owner > Settings to test on one device. */
+const FIREBASE_CONFIG=null;
+const LSK='dentalbiz-data';
+const COLS=['procs','staff','patients','bookings','sales','products','attendance','expenses','plans','claims','notes','images','consents','steril','stocklog','settings','busy','pay','users'];
+const ROLES={patient:['Patient',['phome','book']],dentist:['Dentist',['myday','patients']],desk:['Front desk',['schedule','pos','patients','messages','hmo','inventory']],admin:['Owner',['dash','schedule','pos','patients','messages','hmo','staff','payroll','procs','inventory','expenses','reports','settings']]};
+const VIEWS={dash:'Dashboard',schedule:'Schedule',pos:'Billing',patients:'Patients',messages:'Messages',hmo:'HMO claims',staff:'Staff',payroll:'Payroll',procs:'Procedures',inventory:'Inventory',expenses:'Expenses',reports:'Reports',settings:'Settings',myday:'My day',phome:'My account',book:'Book a visit'};
+const S=Object.fromEntries(COLS.map(c=>[c,[]]));
+let authUser=null,authRole='',myUser=null,authMsg='',signingUp=false,loginTab='in',unsubs=[];
+let db=null,mode='loading',role='admin',view='dash',day=today(),month=today().slice(0,7),me='',q='',cur='',ctab='chart',invTab='stock',msgTab='rem',hmoF='Pending',pperiod=+today().slice(8)<=15?'a':'b',pmonth=today().slice(0,7),pending=false,unlocked=false,blank=false;
+let cart=newCart();
+let bk={procId:'',staffId:'any',date:today(),time:'',name:'',phone:'',email:'',bday:'',allergies:'',conds:[],agree:false,notes:'',done:null};
+let pl={phone:'',bday:''};
+try{unlocked=sessionStorage.getItem('dentalbiz-ok')==='1'}catch(e){}
+try{const r=localStorage.getItem('dentalbiz-role');if(ROLES[r]){role=r;view=ROLES[r][1][0]}pl=JSON.parse(localStorage.getItem('dentalbiz-me')||'null')||pl;me=localStorage.getItem('dentalbiz-staff')||''}catch(e){}
+function newCart(){return{patientId:'',staffId:'',lines:[],discName:'None',disc:0,pay:'Cash',ref:'',hmoOn:false,hmo:'',loa:'',hmoAmt:0,bookingId:''}}
+const get=(c,id)=>S[c].find(x=>x.id===id);
+const procName=id=>get('procs',id)?.name||'Procedure';
+const patName=id=>get('patients',id)?.name||'Walk-in';
+const stfName=id=>get('staff',id)?.name||'Unassigned';
+const sorted=(a,k='name')=>[...a].sort((x,y)=>String(x[k]).localeCompare(String(y[k])));
+const activeStaff=()=>sorted(S.staff.filter(s=>s.active!==false));
+const dentists=()=>activeStaff().filter(s=>s.kind==='dentist');
+const opts=(arr,sel,blank)=>(blank!=null?`<option value="">${esc(blank)}</option>`:'')+arr.map(o=>`<option value="${esc(o.id)}"${o.id===sel?' selected':''}>${esc(o.name)}</option>`).join('');
+const sopts=(arr,sel)=>arr.map(o=>`<option${o===sel?' selected':''}>${esc(o)}</option>`).join('');
+const SET=()=>get('settings','biz')||{};
+const TPL=()=>({rem:'Hi {name}, this is {clinic}. Reminder of your dental appointment on {date} at {time} with {dentist}. Reply YES to confirm or call us to move it. Thank you!',recall:'Hi {name}! It has been 6 months since your last cleaning at {clinic}. Book your check-up and cleaning here: {link}',bal:'Hi {name}, this is {clinic}. Friendly reminder: your {plan} balance is {balance}. Your next payment is due {due}. Thank you!',bday:'Happy birthday, {name}! From all of us at {clinic}, keep smiling. Enjoy a free consultation this month: {link}',...(get('settings','tpl')||{})});
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function persist(){if(mode!=='local')return;try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){toast('Device storage is full. Delete old x-rays or download a backup in Settings.')}}
+async function save(c,o){o=JSON.parse(JSON.stringify(o));
+  if(c==='staff'&&('rate' in o||'daily' in o)){const {rate,daily,...rest}=o;await save('pay',{id:o.id,rate:+rate||0,daily:+daily||0});o=rest}
+  if(['bookings','sales','plans'].includes(c)){if(authRole==='patient')o.puid=authUser.uid;else{const pt=get('patients',o.patientId);o.puid=pt&&pt.uid||''}}
+  const i=S[c].findIndex(x=>x.id===o.id);if(i>=0)S[c][i]=o;else S[c].push(o);if(c==='staff'||c==='pay')mergePay();persist();render();
+  if(db){try{await db.collection(c).doc(o.id).set(o)}catch(e){toast('Not saved: '+(e&&e.message||'no permission'))}}
+  if(c==='bookings')await save('busy',{id:o.id,date:o.date,time:o.time,procId:o.procId,staffId:o.staffId||'',chair:o.chair||'',status:o.status})}
+function mergePay(){const m=Object.fromEntries(S.pay.map(x=>[x.id,x]));S.staff=S.staff.map(x=>m[x.id]?{...x,rate:m[x.id].rate,daily:m[x.id].daily}:x)}
+const pool=()=>authRole==='patient'?S.busy:S.bookings;
+const allowedRoles=()=>!authRole?Object.keys(ROLES):authRole==='owner'?['patient','dentist','desk','admin']:[{desk:'desk',dentist:'dentist',patient:'patient'}[authRole]];
+const noPay=o=>{if(!o)return o;const {rate,daily,...r}=o;return r};
+async function del(c,id){S[c]=S[c].filter(x=>x.id!==id);persist();render();if(db){try{await db.collection(c).doc(id).delete()}catch(e){toast('Not deleted: no permission')}}if(c==='bookings')await del('busy',id)}
+function csv(rows){return rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n')}
+function download(name,text,json){const b=new Blob([json?text:'﻿'+text],{type:json?'application/json':'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy not allowed here')}}
+const bookLink=()=>location.href.split('#')[0]+'#book';
+const smsHref=(phone,body)=>'sms:'+digits(phone)+'?&body='+encodeURIComponent(body);
+const mailHref=(email,subj,body)=>'mailto:'+encodeURIComponent(email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+function fill(t,p,x){x={name:(p?.name||'').split(' ')[0]||'po',clinic:SET().name||'Dental Clinic Business',link:bookLink(),...(x||{})};return String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k in x?x[k]:m)}
+const flags=p=>p?[p.allergies?'Allergy: '+p.allergies:'',...(p.conds||[])].filter(Boolean).join(' · '):'';
+const flagHTML=p=>{const t=flags(p);return t?`<span class="alg">⚠ ${esc(t)}</span>`:''};
+
+/* money helpers */
+const planPaid=pl=>(pl.payments||[]).reduce((a,x)=>a+(+x.amount||0),0);
+const planBal=pl=>Math.max(0,(+pl.total||0)-planPaid(pl));
+const planDue=pl=>{const n=Math.max(0,(pl.payments||[]).length-(+pl.down>0?1:0));return addMonths(pl.start||today(),n+1)};
+const patBal=id=>S.plans.filter(x=>x.patientId===id&&x.status!=='closed').reduce((a,x)=>a+planBal(x),0);
+const collected=s=>(+s.total||0)-(+s.hmoAmt||0);
+const lowItems=()=>S.products.filter(p=>(+p.stock||0)<=(+p.min||0));
+const expItems=()=>S.products.filter(p=>p.expiry&&p.expiry<=addDays(today(),60));
+const reqs=()=>S.bookings.filter(b=>b.status==='requested'&&b.date>=today());
+function patVisits(id){const ss=S.sales.filter(s=>s.patientId===id);return{visits:ss.length,spent:ss.reduce((a,s)=>a+(+s.total||0),0),last:ss.map(s=>s.date).sort().pop()||''}}
+function lastCleaning(id){return S.sales.filter(s=>s.patientId===id&&s.lines.some(l=>l.kind==='proc'&&get('procs',l.id)?.recall)).map(s=>s.date).sort().pop()||''}
+function recallList(){return S.patients.filter(p=>{const l=lastCleaning(p.id);if(!l)return false;return addMonths(l,6)<=addDays(today(),14)}).map(p=>({p,last:lastCleaning(p.id),due:addMonths(lastCleaning(p.id),6)})).filter(x=>!S.bookings.some(b=>b.patientId===x.p.id&&b.date>=today()&&b.status!=='cancelled')).sort((a,b)=>a.due.localeCompare(b.due))}
+function onShift(st,date,time,mins){if(!st||!st.shifts)return true;const v=st.shifts[pd(date).getDay()];if(!v)return false;const[a,b]=v.split('-');return toMin(time)>=toMin(a)&&toMin(time)+(mins||30)<=toMin(b)}
+function overlaps(b,o){const s=toMin(b.time),e=s+(get('procs',b.procId)?.mins||30),s2=toMin(o.time),e2=s2+(get('procs',o.procId)?.mins||30);return s<e2&&s2<e}
+function conflicts(b){return pool().filter(o=>o.id!==b.id&&o.date===b.date&&!['cancelled','noshow'].includes(o.status)&&overlaps(b,o)).flatMap(o=>{const m=[];if(b.staffId&&o.staffId===b.staffId)m.push(`${stfName(o.staffId)} has ${patName(o.patientId)} at ${fmtT(o.time)}`);if(b.chair&&o.chair===b.chair)m.push(`${o.chair} is in use at ${fmtT(o.time)}`);return m})}
+function freeDentists(date,time,procId){const m=get('procs',procId)?.mins||30;return dentists().filter(s=>onShift(s,date,time,m)&&!conflicts({id:'x',date,time,procId,staffId:s.id}).length)}
+function freeChair(date,time,procId){return CHAIRS.find(c=>!conflicts({id:'x',date,time,procId,chair:c}).length)||CHAIRS[0]}
+function cartCalc(c){const sub=c.lines.reduce((a,l)=>a+l.price*l.qty,0);const base=c.lines.filter(l=>l.kind!=='plan').reduce((a,l)=>a+l.price*l.qty,0);const pct=Math.min(100,Math.max(0,+c.disc||0));const d=Math.round(base*pct/100);const total=sub-d;const hmo=c.hmoOn?Math.max(0,Math.min(total,+c.hmoAmt||0)):0;return{sub,d,pct,total,hmo,due:total-hmo}}
+function commission(s,st){const rate=(+st?.rate||0)/100;if(!rate)return 0;const base=s.lines.filter(l=>l.kind!=='product').reduce((a,l)=>a+l.price*l.qty*(l.kind==='plan'?1:1-(+s.disc||0)/100),0);return base*rate}
+
+/* ---------- views ---------- */
+function vDash(){const t=today(),ts=S.sales.filter(s=>s.date===t),tb=S.bookings.filter(b=>b.date===t&&!['cancelled','noshow'].includes(b.status));
+  const ms=S.sales.filter(s=>s.date.startsWith(month)),pm=addMonths(month+'-01',-1).slice(0,7),pms=S.sales.filter(s=>s.date.startsWith(pm)&&s.date<=addMonths(today(),-1));
+  const mrev=ms.reduce((a,s)=>a+(+s.total||0),0),prev=pms.reduce((a,s)=>a+(+s.total||0),0);
+  const pendC=S.claims.filter(c=>c.status==='Pending'||c.status==='Submitted'),pendAmt=pendC.reduce((a,c)=>a+(+c.amount||0),0);
+  const bal=S.plans.filter(x=>x.status!=='closed').reduce((a,x)=>a+planBal(x),0);
+  const days=[...Array(14)].map((_,i)=>addDays(t,i-13)),vals=days.map(d=>S.sales.filter(s=>s.date===d).reduce((a,s)=>a+(+s.total||0),0)),mx=Math.max(1,...vals);
+  const al=[];const r=reqs().length;if(r)al.push(['var(--acc)',`${r} online booking request${r>1?'s':''} to confirm`,'schedule']);
+  const lo=lowItems();if(lo.length)al.push(['var(--bad)',`${lo.length} item${lo.length>1?'s':''} low on stock: ${lo.slice(0,3).map(p=>p.name).join(', ')}`,'inventory']);
+  const ex=expItems();if(ex.length)al.push(['var(--bad)',`${ex.length} item${ex.length>1?'s':''} expiring within 60 days`,'inventory']);
+  if(pendC.length)al.push(['#d6a72f',`${pendC.length} HMO claim${pendC.length>1?'s':''} not yet paid (${peso(pendAmt)})`,'hmo']);
+  const rc=recallList().length;if(rc)al.push(['var(--field)',`${rc} patient${rc>1?'s':''} due for 6-month recall`,'messages']);
+  const ld=S.steril.map(x=>x.date).sort().pop();if(!ld||ld<addDays(t,-1))al.push(['var(--bad)','No sterilization cycle logged since yesterday','inventory']);
+  return `<div class="bar"><h2>Good day! Here is the clinic today</h2></div>
+  <div class="kpis"><div class="kpi"><span>Billed today</span><b>${peso(ts.reduce((a,s)=>a+(+s.total||0),0))}</b><span>${ts.length} receipt${ts.length===1?'':'s'}</span></div>
+  <div class="kpi"><span>Patients today</span><b>${tb.filter(b=>b.status==='done').length} / ${tb.length}</b><span>seen / booked</span></div>
+  <div class="kpi"><span>${esc(fmtM(month))}</span><b>${peso(mrev)}</b><span>${prev?((mrev>=prev?'▲ ':'▼ ')+Math.abs(Math.round((mrev-prev)/prev*100))+'% vs same days last month'):'billed this month'}</span></div>
+  <div class="kpi"><span>To collect</span><b>${peso(bal+pendAmt)}</b><span>${peso(bal)} installments · ${peso(pendAmt)} HMO</span></div></div>
+  <div class="split"><div><h3 style="margin-bottom:8px">Needs attention</h3>${al.length?al.map(([c,txt,v])=>`<button class="alert" data-act="view" data-v="${v}"><i style="background:${c}"></i><span>${esc(txt)}</span><span aria-hidden="true">›</span></button>`).join(''):'<p class="sample">All clear.</p>'}
+   <h3 style="margin:18px 0 0">Last 14 days</h3><div class="bars" aria-label="Daily billing for the last 14 days">${vals.map((v,i)=>`<i class="${i===13?'t':''}" style="height:${Math.round(v/mx*100)}%" title="${esc(fmtD(days[i]))}: ${peso(v)}"></i>`).join('')}</div><p class="sample" style="margin-top:6px">Billing per day, today in coral.</p></div>
+   <div><h3 style="margin-bottom:8px">Today's appointments</h3>${tb.length?`<ul class="day">${sorted(tb,'time').map(b=>{const p=get('patients',b.patientId);return `<li><time>${fmtT(b.time)}</time><div><b>${esc(patName(b.patientId))}</b><p>${esc(procName(b.procId))} · ${esc(stfName(b.staffId))}</p>${flagHTML(p)}</div><span class="pill ${b.status==='requested'?'req':b.status==='done'?'ok':''}">${esc(b.status)}</span></li>`}).join('')}</ul>`:'<p class="sample">No appointments today.</p>'}</div></div>`}
+
+function vSchedule(){const ds=dentists(),bs=S.bookings.filter(b=>b.date===day),H=(CLOSE-OPEN)/SLOT*ROW,rq=reqs();
+  return `<div class="bar"><h2>${esc(fmtD(day))}</h2><button class="btn" data-act="day" data-d="-1" aria-label="Previous day">‹</button><button class="btn" data-act="day" data-d="0">Today</button><button class="btn" data-act="day" data-d="1" aria-label="Next day">›</button><input type="date" data-f="day" value="${day}" style="width:auto"><button class="btn pri" data-act="newBk">+ Appointment</button></div>
+  ${rq.length?`<div class="mist" style="margin-bottom:16px"><h3 style="margin-bottom:8px">Online requests</h3>${sorted(rq,'date').map(b=>`<div class="cartl"><div><b>${esc(patName(b.patientId))}</b> · ${esc(procName(b.procId))}<br><span class="sample">${esc(fmtD(b.date))} ${fmtT(b.time)} · ${esc(b.staffId?stfName(b.staffId):'Any dentist')}${b.notes?' · '+esc(b.notes):''}</span></div><div class="rowacts"><button class="btn sm pri" data-act="confirmBk" data-id="${b.id}">Confirm</button><button class="btn sm" data-act="openBk" data-id="${b.id}">Edit</button><button class="btn sm bad" data-act="declineBk" data-id="${b.id}">Decline</button></div></div>`).join('')}</div>`:''}
+  ${ds.length?`<div class="board" style="grid-template-columns:4.5em repeat(${ds.length},minmax(150px,1fr))"><div class="hd" style="border-left:0"></div>${ds.map(d=>`<div class="hd"><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:${col(d.color)};margin-right:6px"></i>${esc(d.name)}<br><small style="font-weight:400;color:var(--mute)">${esc(shiftTxt(d,day))}</small></div>`).join('')}
+  <div class="tm" style="height:${H}px">${SLOTS.filter((s,i)=>i%2===0).map(s=>`<span style="top:${(toMin(s)-OPEN)/SLOT*ROW}px${s===SLOTS[0]?';transform:none':''}">${fmtT(s).replace(':00','')}</span>`).join('')}</div>
+  ${ds.map(d=>`<div class="colm" style="height:${H}px" data-act="slot" data-staff="${d.id}">${bs.filter(b=>b.staffId===d.id||(!b.staffId&&d===ds[0])).map(b=>{const m=get('procs',b.procId)?.mins||30,p=get('patients',b.patientId);return `<button class="bk ${b.status}" data-act="openBk" data-id="${b.id}" style="top:${(toMin(b.time)-OPEN)/SLOT*ROW+1}px;height:${m/SLOT*ROW-2}px;background:${b.status==='requested'?'':col(d.color)}"><b>${esc(patName(b.patientId))}${p&&flags(p)?' ⚠':''}</b>${fmtT(b.time)} · ${esc(procName(b.procId))}${b.chair?' · '+esc(b.chair):''}</button>`}).join('')}</div>`).join('')}</div>
+  <p class="sample" style="margin-top:8px">Tap an empty space to book that time. Striped coral = online request. ⚠ = allergy or medical alert.</p>`:'<div class="empty">Add a dentist in Owner › Staff to see the schedule.</div>'}`}
+const shiftTxt=(st,date)=>{if(!st||!st.shifts)return '';const v=st.shifts[pd(date).getDay()];return v?v.split('-').map(fmtT).join(' to '):'Day off'};
+
+function vPOS(){const c=cart,k=cartCalc(c),p=get('patients',c.patientId),pls=p?S.plans.filter(x=>x.patientId===p.id&&x.status!=='closed'):[],tp=p?(p.tplan||[]).filter(x=>x.status!=='done'):[];
+  return `<div class="bar"><h2>Billing</h2>${c.lines.length?'<button class="btn" data-act="clearCart">Clear</button>':''}</div>
+  <div class="split"><div>
+   ${p&&(pls.length||tp.length)?`<div class="mist" style="margin-bottom:16px">${pls.length?`<h3 style="margin-bottom:8px">Installment plans of ${esc(p.name.split(' ')[0])}</h3>${pls.map(x=>`<div class="cartl"><div><b>${esc(x.name)}</b><br><span class="sample">Balance ${peso(planBal(x))} · monthly ${peso(x.monthly)}</span></div><button class="btn sm pri" data-act="addPlanPay" data-id="${x.id}">Add payment</button></div>`).join('')}`:''}
+   ${tp.length?`<h3 style="margin:10px 0 8px">Treatment plan</h3>${tp.map(x=>`<div class="cartl"><div><b>${esc(procName(x.procId))}</b>${x.tooth?' · tooth '+esc(x.tooth):''}<br><span class="sample">${peso(x.price)}</span></div><button class="btn sm" data-act="addTp" data-id="${x.id}">Add</button></div>`).join('')}`:''}</div>`:''}
+   <h3 style="margin-bottom:8px">Procedures</h3><div class="svcgrid">${sorted(S.procs).map(s=>`<button class="svc" data-act="addLine" data-kind="proc" data-id="${s.id}"><b>${esc(s.name)}</b><span>${peso(s.price)}</span></button>`).join('')}</div>
+   ${S.products.some(x=>x.price>0)?`<h3 style="margin:16px 0 8px">Products for sale</h3><div class="svcgrid">${sorted(S.products.filter(x=>x.price>0)).map(s=>`<button class="svc" data-act="addLine" data-kind="product" data-id="${s.id}"><b>${esc(s.name)}</b><span>${peso(s.price)} · ${+s.stock||0} left</span></button>`).join('')}</div>`:''}
+  </div>
+  <div class="card"><div class="two"><label>Patient<select data-f="patientId">${opts(sorted(S.patients),c.patientId,'Walk-in')}</select></label><label>Dentist<select data-f="staffId">${opts(dentists(),c.staffId,'Choose dentist')}</select></label></div>
+   ${p&&flags(p)?`<p style="margin:8px 0 0">${flagHTML(p)}</p>`:''}
+   <div style="margin-top:10px">${c.lines.length?c.lines.map((l,i)=>`<div class="cartl"><div><b>${esc(l.name)}</b><br><span class="sample">${peso(l.price)}${l.kind==='plan'?' installment':''}</span>${l.kind==='proc'?`<br><input data-line="${i}" value="${esc(l.tooth||'')}" placeholder="Tooth no." aria-label="Tooth number">`:''}</div><div class="q">${l.kind==='plan'?`<input type="number" data-amt="${i}" value="${l.price}" aria-label="Amount" style="max-width:110px">`:`<button class="btn sm" data-act="qty" data-i="${i}" data-d="-1" aria-label="Less">−</button><b>${l.qty}</b><button class="btn sm" data-act="qty" data-i="${i}" data-d="1" aria-label="More">+</button>`}<button class="btn sm bad" data-act="rmLine" data-i="${i}" aria-label="Remove">✕</button></div></div>`).join(''):'<p class="sample" style="margin:10px 0">Tap a procedure to add it.</p>'}</div>
+   <div class="two" style="margin-top:10px"><label>Discount<select data-f="discName">${DISCS.map(([n,v])=>`<option value="${esc(n)}"${n===c.discName?' selected':''}>${esc(n)}${v?' ('+v+'%)':''}</option>`).join('')}</select></label><label>Discount %<input type="number" min="0" max="100" data-f="disc" value="${+c.disc||0}"></label></div>
+   <label class="ck" style="margin-top:12px"><input type="checkbox" data-f="hmoOn"${c.hmoOn?' checked':''}> Covered by HMO</label>
+   ${c.hmoOn?`<div class="two" style="margin-top:8px"><label>HMO<select data-f="hmo">${sopts(HMOS,c.hmo||p?.hmo||HMOS[0])}</select></label><label>LOA / approval no.<input data-f="loa" value="${esc(c.loa)}"></label><label>Amount HMO will pay<input type="number" min="0" data-f="hmoAmt" value="${+c.hmoAmt||0}"></label></div>`:''}
+   <p class="lbl" style="margin:12px 0 6px">Patient pays with</p><div class="chips">${PAY.map(x=>`<button class="chip" data-act="pay" data-p="${x}" aria-pressed="${c.pay===x}">${x}</button>`).join('')}</div>
+   ${c.pay!=='Cash'?`<label style="margin-top:8px">Reference no.<input data-f="ref" value="${esc(c.ref)}"></label>`:''}
+   <div style="margin-top:12px"><div class="tot"><span>Subtotal</span><span>${peso(k.sub)}</span></div>${k.d?`<div class="tot"><span>Discount ${k.pct}%</span><span>−${peso(k.d)}</span></div>`:''}${k.hmo?`<div class="tot"><span>HMO (${esc(c.hmo||p?.hmo||HMOS[0])})</span><span>−${peso(k.hmo)}</span></div>`:''}<div class="tot big2"><span>Patient pays</span><span>${peso(k.due)}</span></div></div>
+   <button class="btn acc" style="width:100%;margin-top:12px;min-height:52px" data-act="checkout"${c.lines.length?'':' disabled'}>Save and print receipt</button></div></div>`}
+
+function patRows(){const s=q.toLowerCase();return sorted(S.patients).filter(p=>!s||p.name.toLowerCase().includes(s)||digits(p.phone).includes(digits(s)||'x')).map(p=>{const v=patVisits(p.id),b=patBal(p.id);return `<tr class="click" data-act="openPat" data-id="${p.id}"><td><b>${esc(p.name)}</b><br>${flagHTML(p)}</td><td>${esc(p.phone)}</td><td>${v.last?esc(fmtD(v.last)):'—'}</td><td class="n">${b?peso(b):'—'}</td><td>${esc(p.hmo||'')}</td></tr>`}).join('')||'<tr><td colspan="5" class="sample">No patients found.</td></tr>'}
+function vPatients(){if(cur&&get('patients',cur))return vChart(get('patients',cur));cur='';
+  return `<div class="bar"><h2>Patients</h2><button class="btn pri" data-act="newPat">+ New patient</button></div>
+  <input type="search" id="pq" value="${esc(q)}" placeholder="Search name or phone" aria-label="Search patients" style="max-width:420px;margin-bottom:12px">
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Phone</th><th>Last visit</th><th class="n">Balance</th><th>HMO</th></tr></thead><tbody id="plist">${patRows()}</tbody></table></div>`}
+
+function toothSVG(st,n){const [label,color]=TST[st]||TST.ok;const x=st==='mis';const kid=n>50,isMolar=kid?n%10>=4:[6,7,8].includes(n%10),isFront=kid?n%10<=3:[1,2,3].includes(n%10);const crown=isMolar?'M5 8c0-4 4-6 12-6s12 2 12 6v10c0 3-2 5-5 5H10c-3 0-5-2-5-5z':isFront?'M10 4c2-2 12-2 14 0l1 15c0 3-2 4-4 4h-8c-2 0-4-1-4-4z':'M7 6c1-3 5-4 10-4s9 1 10 4v12c0 3-2 5-5 5H12c-3 0-5-2-5-5z';
+  return `<svg viewBox="0 0 34 40" aria-hidden="true"><path d="${crown}" fill="${x?'transparent':color}" stroke="${x?'#b4bfbe':'var(--mute)'}" stroke-width="1.4" ${x?'stroke-dasharray="3 2"':''}/><path d="M11 24l2 13M23 24l-2 13${isMolar?'M17 24v12':''}" stroke="${x?'#b4bfbe':'var(--mute)'}" stroke-width="1.4" fill="none" stroke-linecap="round"/>${x?'<path d="M6 6l22 16M28 6L6 22" stroke="#c0392b" stroke-width="2"/>':''}${st==='rct'?'<path d="M14 22l1 12M20 22l-1 12" stroke="#fff" stroke-width="1.6"/>':''}</svg>`}
+function odontogram(p){const T=p.teeth||{},set=p.kid?KID:ADULT;const tb=n=>{const t=T[n]||{};return `<button class="tooth" data-act="tooth" data-n="${n}" aria-label="Tooth ${n}: ${esc((TST[t.s]||TST.ok)[0])}${t.n?'. '+esc(t.n):''}" title="${esc((TST[t.s]||TST.ok)[0])}${t.n?' · '+esc(t.n):''}">${toothSVG(t.s||'ok',n)}<small>${n}</small></button>`};
+  const H=(i,l)=>`<div class="half"><small>${l}</small><div>${set[i].map(tb).join('')}</div></div>`;
+  return `<div class="odo"><div class="row">${H(0,'Upper right')}<i class="mid"></i>${H(1,'Upper left')}</div><div class="row">${H(2,'Lower right')}<i class="mid"></i>${H(3,'Lower left')}</div></div>
+  <div class="legend">${Object.values(TST).map(([l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>`}
+function vChart(p){const v=patVisits(p.id),tabs=[['chart','Dental chart'],['notes','Treatment notes'],['plan','Treatment plan'],['xray','X-rays and photos'],['consent','Consent forms'],['pay','Payments'],['info','Medical history']];const lc=lastCleaning(p.id);
+  return `<div class="ph"><button class="btn sm" data-act="back">‹ Patients</button><h2>${esc(p.name)}</h2><span class="sample" style="margin:0">${p.bday?age(p.bday)+' yrs · ':''}${esc(p.sex||'')}${p.phone?' · '+esc(p.phone):''}${p.hmo?' · '+esc(p.hmo):''}</span></div>
+  ${flags(p)?`<p style="margin:0 0 12px">${flagHTML(p)}</p>`:''}
+  <div class="kpis"><div class="kpi"><span>Visits</span><b>${v.visits}</b><span>${v.last?'last '+esc(fmtD(v.last)):'no visits yet'}</span></div><div class="kpi"><span>Balance</span><b>${peso(patBal(p.id))}</b><span>installments</span></div><div class="kpi"><span>Next cleaning</span><b style="font-size:22px">${lc?esc(fmtD(addMonths(lc,6))):'—'}</b><span>${lc?'last '+esc(fmtD(lc)):'no cleaning yet'}</span></div></div>
+  <div class="acts" style="justify-content:flex-start;margin-bottom:14px"><button class="btn pri" data-act="bookPat" data-id="${p.id}">Book</button><button class="btn" data-act="billPat" data-id="${p.id}">Bill</button><button class="btn" data-act="editPat" data-id="${p.id}">Edit details</button>${p.uid?'<span class="pill ok" style="align-self:center">Has app account</span>':(authRole==='owner'||authRole==='desk')?`<button class="btn" data-act="linkPat" data-id="${p.id}">Link app account</button>`:''}</div>
+  <div class="tabs">${tabs.map(([k,l])=>`<button class="chip" data-act="ctab" data-t="${k}" aria-pressed="${ctab===k}">${l}</button>`).join('')}</div>
+  ${({chart:()=>`<div class="card">${odontogram(p)}<div class="acts" style="margin-top:12px"><label class="ck l"><input type="checkbox" data-act="kid" ${p.kid?'checked':''}> Child (baby teeth)</label><button class="btn sm" data-act="printChart">Print chart</button></div></div><p class="sample" style="margin-top:8px">Tap a tooth to mark its condition or add it to the treatment plan.</p>`,
+    notes:()=>{const ns=S.notes.filter(n=>n.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newNote" data-id="${p.id}">+ Treatment note</button></div>${ns.length?`<ul class="day">${ns.map(n=>`<li><time style="font-size:17px">${esc(fmtD(n.date))}</time><div><b>${esc(n.procId?procName(n.procId):'Visit')}${n.teeth?' · tooth '+esc(n.teeth):''}</b><p style="white-space:pre-wrap">${esc(n.text)}</p><p>${esc(stfName(n.staffId))}</p></div><button class="btn sm" data-act="editNote" data-id="${n.id}">Edit</button></li>`).join('')}</ul>`:'<p class="sample">No treatment notes yet.</p>'}`},
+    plan:()=>{const tp=p.tplan||[],open=tp.filter(x=>x.status!=='done');return `<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newTp" data-id="${p.id}">+ Add to plan</button>${open.length?`<button class="btn" data-act="billTp" data-id="${p.id}">Bill all open items</button><button class="btn" data-act="quote" data-id="${p.id}">Print estimate</button>`:''}</div>${tp.length?`<div class="scroll"><table><thead><tr><th>Tooth</th><th>Procedure</th><th class="n">Price</th><th>Status</th><th></th></tr></thead><tbody>${tp.map(x=>`<tr><td>${esc(x.tooth||'—')}</td><td>${esc(procName(x.procId))}${x.note?'<br><span class="sample">'+esc(x.note)+'</span>':''}</td><td class="n">${peso(x.price)}</td><td><span class="pill ${x.status==='done'?'ok':''}">${x.status==='done'?'Done':'Planned'}</span></td><td><div class="rowacts">${x.status!=='done'?`<button class="btn sm" data-act="tpDone" data-id="${x.id}">Done</button>`:''}<button class="btn sm bad" data-act="tpDel" data-id="${x.id}" aria-label="Remove">✕</button></div></td></tr>`).join('')}<tr class="sum"><td></td><td>Open items</td><td class="n">${peso(open.reduce((a,x)=>a+(+x.price||0),0))}</td><td colspan="2"></td></tr></tbody></table></div>`:'<p class="sample">No planned treatment yet. Tap a tooth in the dental chart or add an item here.</p>'}`},
+    xray:()=>{const im=S.images.filter(x=>x.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><label class="btn pri" style="display:inline-flex;align-items:center;color:#fff">+ Upload x-ray or photo<input type="file" accept="image/*" data-up="${p.id}" hidden></label></div><p class="sample">Images are shrunk to save space. Keep the original x-ray files in your x-ray machine or Google Drive.</p>${im.length?`<div class="thumbs">${im.map(x=>`<button data-act="viewImg" data-id="${x.id}"><img src="${x.data}" alt="${esc(x.label)}"><span>${esc(x.label||'Image')} · ${esc(fmtD(x.date))}</span></button>`).join('')}</div>`:'<p class="sample">No images yet.</p>'}`},
+    consent:()=>{const cs=S.consents.filter(x=>x.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newConsent" data-id="${p.id}">+ New consent form</button></div>${cs.length?`<ul class="day">${cs.map(x=>`<li><time style="font-size:17px">${esc(fmtD(x.date))}</time><div><b>${esc(x.title)}</b><p>Signed${x.witness?' · witness '+esc(x.witness):''}</p></div><button class="btn sm" data-act="viewConsent" data-id="${x.id}">View</button></li>`).join('')}</ul>`:'<p class="sample">No signed forms yet. The patient can sign on this phone or tablet.</p>'}`},
+    pay:()=>{const ss=S.sales.filter(s=>s.patientId===p.id).sort((a,b)=>(b.ts||0)-(a.ts||0)),pls=S.plans.filter(x=>x.patientId===p.id);return `<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newPlan" data-id="${p.id}">+ Installment plan</button></div>
+     ${pls.map(x=>{const paid=planPaid(x);return `<div class="card" style="margin-bottom:10px"><div class="bar" style="margin:0"><h3 style="margin-right:auto">${esc(x.name)}</h3><span class="pill ${x.status==='closed'?'ok':''}">${x.status==='closed'?'Fully paid':'Balance '+peso(planBal(x))}</span></div><p class="sample" style="margin:6px 0">Total ${peso(x.total)} · down ${peso(x.down)} · ${peso(x.monthly)} a month · started ${esc(fmtD(x.start))}</p><div style="height:10px;background:var(--line);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,Math.round(paid/(+x.total||1)*100))}%;background:var(--field)"></i></div>
+      <p class="sample" style="margin:8px 0">${(x.payments||[]).map(y=>`${esc(fmtD(y.date))} ${peso(y.amount)}`).join(' · ')||'No payments yet'}</p>${x.status!=='closed'?`<div class="acts"><button class="btn sm" data-act="editPlan" data-id="${x.id}">Edit</button><button class="btn sm pri" data-act="collectPlan" data-id="${x.id}">Collect payment</button></div>`:''}</div>`}).join('')}
+     <h3 style="margin:14px 0 6px">Receipts</h3>${ss.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Items</th><th class="n">Total</th><th>Paid by</th><th></th></tr></thead><tbody>${ss.map(s=>`<tr><td>${esc(fmtD(s.date))}</td><td>${esc(s.lines.map(l=>l.name+(l.tooth?' #'+l.tooth:'')).join(', '))}</td><td class="n">${peso(s.total)}</td><td>${esc(s.pay)}${s.hmoAmt?' + '+esc(s.hmo):''}</td><td><button class="btn sm" data-act="rcpt" data-id="${s.id}">Receipt</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="sample">No receipts yet.</p>'}`},
+    info:()=>`<div class="card"><table><tbody>${[['Birthday',p.bday?fmtDL(p.bday)+' ('+age(p.bday)+' yrs)':''],['Sex',p.sex],['Address',p.address],['Occupation',p.occupation],['Email',p.email],['HMO',[p.hmo,p.hmoNo].filter(Boolean).join(' · ')],['Allergies',p.allergies||'None stated'],['Conditions',(p.conds||[]).join(', ')||'None stated'],['Maintenance medicines',p.meds||'None stated'],['Emergency contact',p.emergency],['Notes',p.notes],['Data privacy consent',p.privacyAt?'Agreed '+fmtDL(p.privacyAt):'Not yet']].map(([a,b])=>`<tr><th style="width:38%">${a}</th><td>${esc(b||'—')}</td></tr>`).join('')}</tbody></table><div class="acts" style="margin-top:10px"><button class="btn pri" data-act="editPat" data-id="${p.id}">Update medical history</button></div></div>`})[ctab]()}`}
+
+function vMessages(){const tpl=TPL(),tabs=[['rem','Appointment reminders'],['recall','6-month recall'],['bal','Balances'],['bday','Birthdays'],['tpl','Templates']];
+  const row=(p,text,sub,extra)=>`<div class="cartl"><div><b>${esc(p.name)}</b><br><span class="sample">${esc(sub)}</span></div><div class="rowacts">${p.phone?`<a class="btn sm pri" style="text-decoration:none;display:inline-flex;align-items:center" href="${smsHref(p.phone,text)}">SMS</a>`:''}<button class="btn sm" data-act="copy" data-t="${esc(text)}">Copy for Messenger</button>${p.email?`<a class="btn sm" style="text-decoration:none;display:inline-flex;align-items:center;color:inherit" href="${mailHref(p.email,SET().name||'Dental clinic',text)}">Email</a>`:''}${extra||''}</div></div>`;
+  let body='';
+  if(msgTab==='rem'){const d=addDays(today(),1),bs=sorted(S.bookings.filter(b=>b.date===d&&['confirmed','requested'].includes(b.status)),'time');body=`<p class="sample">Tomorrow, ${esc(fmtD(d))}. SMS opens your phone's text app with the message ready, using your regular load. No paid SMS service needed.</p>${bs.map(b=>{const p=get('patients',b.patientId);return p?row(p,fill(tpl.rem,p,{date:fmtD(b.date),time:fmtT(b.time),dentist:stfName(b.staffId)}),`${fmtT(b.time)} · ${procName(b.procId)}`):''}).join('')||'<p class="sample">No appointments tomorrow.</p>'}`}
+  if(msgTab==='recall'){const r=recallList();body=`<p class="sample">Patients whose last cleaning was 6 months ago or more and who have no upcoming appointment.</p>${r.map(x=>row(x.p,fill(tpl.recall,x.p),`Last cleaning ${fmtD(x.last)} · due ${fmtD(x.due)}`)).join('')||'<p class="sample">No one is due.</p>'}`}
+  if(msgTab==='bal'){const pls=S.plans.filter(x=>x.status!=='closed'&&planBal(x)>0);body=pls.map(x=>{const p=get('patients',x.patientId);return p?row(p,fill(tpl.bal,p,{plan:x.name,balance:peso(planBal(x)),due:fmtD(planDue(x))}),`${x.name} · balance ${peso(planBal(x))}`):''}).join('')||'<p class="sample">No balances.</p>'}
+  if(msgTab==='bday'){const m=today().slice(5,7),ps=S.patients.filter(p=>p.bday&&p.bday.slice(5,7)===m).sort((a,b)=>a.bday.slice(8).localeCompare(b.bday.slice(8)));body=ps.map(p=>row(p,fill(tpl.bday,p),'Birthday '+pd(p.bday).toLocaleDateString('en-PH',{month:'long',day:'numeric'}))).join('')||'<p class="sample">No birthdays this month.</p>'}
+  if(msgTab==='tpl')body=`<div class="set">${[['rem','Appointment reminder','{name} {clinic} {date} {time} {dentist}'],['recall','6-month recall','{name} {clinic} {link}'],['bal','Balance reminder','{name} {clinic} {plan} {balance} {due}'],['bday','Birthday greeting','{name} {clinic} {link}']].map(([k,l,h])=>`<label>${l}<textarea rows="3" id="t-${k}">${esc(tpl[k])}</textarea><span class="sample" style="margin:0">Fill-ins: ${h}</span></label>`).join('')}<div class="acts" style="justify-content:flex-start"><button class="btn pri" data-act="saveTpl">Save templates</button></div>
+   <section><h3>Booking link for Facebook and Messenger</h3><p class="sample" style="margin:0">Put this on your Facebook page button, Google Business Profile and Messenger auto-reply.</p><code class="lnk">${esc(bookLink())}</code><div class="acts" style="justify-content:flex-start"><button class="btn" data-act="copy" data-t="${esc(bookLink())}">Copy link</button></div></section></div>`;
+  return `<div class="bar"><h2>Messages</h2></div><div class="tabs">${tabs.map(([k,l])=>`<button class="chip" data-act="msgTab" data-t="${k}" aria-pressed="${msgTab===k}">${l}</button>`).join('')}</div>${body}`}
+
+function vHMO(){const st=['Pending','Submitted','Paid','Denied'],cl=S.claims.filter(c=>hmoF==='All'||c.status===hmoF).sort((a,b)=>b.date.localeCompare(a.date));const sum=s=>S.claims.filter(c=>c.status===s).reduce((a,c)=>a+(+c.amount||0),0);
+  return `<div class="bar"><h2>HMO claims</h2><button class="btn" data-act="hmoCSV">Download CSV</button></div>
+  <div class="kpis">${st.map(s=>`<div class="kpi"><span>${s}</span><b>${peso(sum(s))}</b><span>${S.claims.filter(c=>c.status===s).length} claims</span></div>`).join('')}</div>
+  <div class="tabs">${['All',...st].map(s=>`<button class="chip" data-act="hmoF" data-s="${s}" aria-pressed="${hmoF===s}">${s}</button>`).join('')}</div>
+  ${cl.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Patient</th><th>HMO · LOA</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead><tbody>${cl.map(c=>{const s=get('sales',c.saleId);return `<tr><td>${esc(fmtD(c.date))}</td><td>${esc(patName(c.patientId))}<br><span class="sample">${esc(s?s.lines.map(l=>l.name).join(', '):'')}</span></td><td>${esc(c.hmo)}<br><span class="sample">${esc(c.loa||'no LOA')}</span></td><td class="n">${peso(c.amount)}</td><td><span class="pill ${c.status==='Paid'?'ok':c.status==='Denied'?'bad':'req'}">${c.status}</span>${c.paidDate?'<br><span class="sample">'+esc(fmtD(c.paidDate))+'</span>':''}</td><td><div class="rowacts">${c.status==='Pending'?`<button class="btn sm" data-act="claimSt" data-id="${c.id}" data-s="Submitted">Submitted</button>`:''}${['Pending','Submitted'].includes(c.status)?`<button class="btn sm pri" data-act="claimSt" data-id="${c.id}" data-s="Paid">Paid</button><button class="btn sm bad" data-act="claimSt" data-id="${c.id}" data-s="Denied">Denied</button>`:''}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="sample">No claims here. Tick "Covered by HMO" when billing to create a claim.</p>'}
+  <p class="sample" style="margin-top:10px">Submit the LOA, receipt and treatment record to each HMO following their own process. This list only tracks what they still owe the clinic.</p>`}
+
+function periodRange(){const m=pmonth,last=new Date(pd(m+'-01').getFullYear(),pd(m+'-01').getMonth()+1,0).getDate();return pperiod==='a'?[m+'-01',m+'-15']:[m+'-16',m+'-'+pad(last)]}
+function payRow(st){const[a,b]=periodRange();const days=S.attendance.filter(x=>x.staffId===st.id&&x.date>=a&&x.date<=b&&x.in).length;const ss=S.sales.filter(s=>s.staffId===st.id&&s.date>=a&&s.date<=b);const comm=Math.round(ss.reduce((x,s)=>x+commission(s,st),0));const base=days*(+st.daily||0);return{st,days,base,comm,total:base+comm,count:ss.length}}
+function vPayroll(){const[a,b]=periodRange(),rows=activeStaff().map(payRow),T=rows.reduce((x,r)=>x+r.total,0);
+  return `<div class="bar"><h2>Payroll</h2><input type="month" data-f="pmonth" value="${pmonth}" style="width:auto"><button class="chip" data-act="pp" data-p="a" aria-pressed="${pperiod==='a'}">1–15</button><button class="chip" data-act="pp" data-p="b" aria-pressed="${pperiod==='b'}">16–end</button><button class="btn" data-act="payCSV">Download CSV</button></div>
+  <p class="sample">${esc(fmtD(a))} to ${esc(fmtD(b))}. Daily rate × days clocked in, plus dentist share (commission) on procedures and installments they handled. SSS, PhilHealth and Pag-IBIG are not deducted here.</p>
+  <div class="scroll"><table><thead><tr><th>Name</th><th class="n">Days</th><th class="n">Basic</th><th class="n">Share</th><th class="n">Total</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.st.name)}</b><br><span class="sample">${esc(r.st.role||'')}${+r.st.rate?' · '+r.st.rate+'% share':''}${+r.st.daily?' · '+peso(r.st.daily)+'/day':''}</span></td><td class="n">${r.days}</td><td class="n">${peso(r.base)}</td><td class="n">${peso(r.comm)}</td><td class="n"><b>${peso(r.total)}</b></td><td><button class="btn sm" data-act="slip" data-id="${r.st.id}">Payslip</button></td></tr>`).join('')}<tr class="sum"><td>Total</td><td></td><td class="n">${peso(rows.reduce((x,r)=>x+r.base,0))}</td><td class="n">${peso(rows.reduce((x,r)=>x+r.comm,0))}</td><td class="n">${peso(T)}</td><td></td></tr></tbody></table></div>`}
+
+function vStaff(){const accts=authRole==='owner'?S.users.filter(u=>u.role!=='patient'):[];return `<div class="bar"><h2>Staff</h2><button class="btn pri" data-act="newStaff">+ Add staff</button></div>
+  ${accts.length?`<div class="mist" style="margin-bottom:16px"><h3 style="margin-bottom:8px">App accounts</h3>${sorted(accts).map(u=>`<div class="cartl"><div><b>${esc(u.name)}</b> · ${esc(u.email)}<br><span class="sample">${u.role==='pending'?'Waiting for approval':esc({owner:'Owner',desk:'Front desk',dentist:'Dentist'}[u.role]||u.role)+(u.staffId?' · '+esc(stfName(u.staffId)):'')}</span></div><button class="btn sm ${u.role==='pending'?'pri':''}" data-act="editUser" data-id="${u.id}">${u.role==='pending'?'Approve':'Change'}</button></div>`).join('')}</div>`:''}
+  <div class="grid">${sorted(S.staff).map(s=>{const t=S.attendance.find(x=>x.staffId===s.id&&x.date===today());return `<button class="svc" data-act="editStaff" data-id="${s.id}" style="border-left:6px solid ${col(s.color)}${s.active===false?';opacity:.5':''}"><b>${esc(s.name)}</b><span>${esc(s.role||'')}${s.prc?' · PRC '+esc(s.prc):''}</span><br><span>${+s.rate?s.rate+'% share · ':''}${+s.daily?peso(s.daily)+'/day':''}</span><br><span>Today: ${t?('in '+fmtT(t.in)+(t.out?' · out '+fmtT(t.out):'')):esc(shiftTxt(s,today())||'—')}</span></button>`}).join('')}</div>`}
+
+function vProcs(){return `<div class="bar"><h2>Procedures and prices</h2><button class="btn pri" data-act="newProc">+ Procedure</button></div>
+  <div class="scroll"><table><thead><tr><th>Procedure</th><th class="n">Minutes</th><th class="n">Price</th><th>Online booking</th><th>Consent form</th></tr></thead><tbody>${sorted(S.procs).map(s=>`<tr class="click" data-act="editProc" data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.recall?' <span class="pill">6-month recall</span>':''}</td><td class="n">${+s.mins||0}</td><td class="n">${peso(s.price)}${s.perTooth?'<br><span class="sample">per tooth</span>':''}</td><td>${s.book?'Yes':'—'}</td><td>${s.consent&&CONSENTS[s.consent]?esc(CONSENTS[s.consent][0]):'—'}</td></tr>`).join('')}</tbody></table></div>`}
+
+function vInventory(){const tabs=[['stock','Stock'],['steril','Sterilization log'],['log','Stock history']];let body='';
+  if(invTab==='stock'){const soon=addDays(today(),60);body=`<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newProd">+ Item</button></div><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Stock</th><th class="n">Reorder at</th><th>Expiry</th><th></th></tr></thead><tbody>${sorted(S.products).map(p=>{const low=(+p.stock||0)<=(+p.min||0),ex=p.expiry&&p.expiry<=soon;return `<tr><td><b>${esc(p.name)}</b><br><span class="sample">${esc(p.cat||'')}${p.price?' · sells at '+peso(p.price):''}</span></td><td class="n"><b style="${low?'color:var(--bad)':''}">${fmtN(p.stock)}</b> ${esc(p.unit||'')}</td><td class="n">${fmtN(p.min)}</td><td>${p.expiry?`<span class="${ex?'pill bad':''}">${esc(fmtD(p.expiry))}</span>`:'—'}</td><td><div class="rowacts"><button class="btn sm" data-act="adj" data-id="${p.id}">Stock in/out</button><button class="btn sm" data-act="editProd" data-id="${p.id}">Edit</button></div></td></tr>`}).join('')}</tbody></table></div>`}
+  if(invTab==='steril'){const ls=[...S.steril].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));body=`<div class="acts" style="justify-content:flex-start;margin-bottom:10px"><button class="btn pri" data-act="newSteril">+ Log a cycle</button><button class="btn" data-act="sterCSV">Download CSV</button></div><p class="sample">Keep this record for DOH and PDA inspections: every autoclave cycle, its temperature and time, and the indicator result.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Cycle</th><th>Load</th><th>Settings</th><th>Indicator</th><th>By</th></tr></thead><tbody>${ls.map(x=>`<tr><td>${esc(fmtD(x.date))}<br><span class="sample">${fmtT(x.time)}</span></td><td>#${esc(x.cycle)}</td><td>${esc(x.load)}</td><td>${esc(x.temp)}°C · ${esc(x.mins)} min</td><td><span class="pill ${x.result==='Pass'?'ok':'bad'}">${esc(x.result)}</span></td><td>${esc(stfName(x.staffId))}</td></tr>`).join('')||'<tr><td colspan="6" class="sample">No cycles logged yet.</td></tr>'}</tbody></table></div>`}
+  if(invTab==='log'){const ls=[...S.stocklog].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,150);body=`<div class="scroll"><table><thead><tr><th>Date</th><th>Item</th><th class="n">Change</th><th>Reason</th></tr></thead><tbody>${ls.map(x=>`<tr><td>${esc(fmtD(x.date))}</td><td>${esc(get('products',x.productId)?.name||'Item')}</td><td class="n" style="color:${x.qty<0?'var(--bad)':'var(--good)'}">${x.qty>0?'+':''}${fmtN(x.qty)}</td><td>${esc(x.reason)}</td></tr>`).join('')||'<tr><td colspan="4" class="sample">No changes yet.</td></tr>'}</tbody></table></div>`}
+  return `<div class="bar"><h2>Inventory</h2></div><div class="tabs">${tabs.map(([k,l])=>`<button class="chip" data-act="invTab" data-t="${k}" aria-pressed="${invTab===k}">${l}</button>`).join('')}</div>${body}`}
+const fmtN=n=>Math.round((+n||0)*100)/100;
+
+function vExpenses(){const es=S.expenses.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="bar"><h2>Expenses</h2><input type="month" data-f="month" value="${month}" style="width:auto"><button class="btn pri" data-act="newExp">+ Expense</button></div>
+  <div class="kpis"><div class="kpi"><span>${esc(fmtM(month))}</span><b>${peso(es.reduce((a,e)=>a+(+e.amount||0),0))}</b><span>${es.length} entries</span></div></div>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="n">Amount</th></tr></thead><tbody>${es.map(e=>`<tr class="click" data-act="editExp" data-id="${e.id}"><td>${esc(fmtD(e.date))}</td><td>${esc(e.cat)}</td><td>${esc(e.note)}</td><td class="n">${peso(e.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="sample">No expenses this month.</td></tr>'}</tbody></table></div>`}
+
+function vReports(){const ms=S.sales.filter(s=>s.date.startsWith(month)),rev=ms.reduce((a,s)=>a+(+s.total||0),0),hmo=ms.reduce((a,s)=>a+(+s.hmoAmt||0),0),ex=S.expenses.filter(e=>e.date.startsWith(month)).reduce((a,e)=>a+(+e.amount||0),0);
+  const comm=ms.reduce((a,s)=>a+commission(s,get('staff',s.staffId)),0);
+  const by={};ms.forEach(s=>{const f=1-(+s.disc||0)/100;s.lines.forEach(l=>{const k=l.kind==='plan'?'Installment payments':l.name;by[k]=by[k]||{n:0,amt:0};by[k].n+=l.qty;by[k].amt+=l.price*l.qty*(l.kind==='plan'?1:f)})});
+  const bd={};ms.forEach(s=>{const k=s.staffId||'';bd[k]=bd[k]||{n:0,amt:0,c:0};bd[k].n++;bd[k].amt+=+s.total||0;bd[k].c+=commission(s,get('staff',s.staffId))});
+  const bp={};ms.forEach(s=>{bp[s.pay]=(bp[s.pay]||0)+collected(s);if(s.hmoAmt)bp['HMO: '+s.hmo]=(bp['HMO: '+s.hmo]||0)+(+s.hmoAmt)});
+  const np=S.patients.filter(p=>(p.since||'').startsWith(month)).length;
+  return `<div class="bar"><h2>Reports</h2><input type="month" data-f="month" value="${month}" style="width:auto"><button class="btn" data-act="salesCSV">Download sales CSV</button></div>
+  <div class="kpis"><div class="kpi"><span>Billed</span><b>${peso(rev)}</b><span>${ms.length} receipts</span></div><div class="kpi"><span>Collected from patients</span><b>${peso(rev-hmo)}</b><span>${peso(hmo)} billed to HMOs</span></div><div class="kpi"><span>Expenses + dentist share</span><b>${peso(ex+comm)}</b><span>${peso(ex)} + ${peso(comm)}</span></div><div class="kpi"><span>Estimated profit</span><b style="color:${rev-ex-comm<0?'var(--bad)':'inherit'}">${peso(rev-ex-comm)}</b><span>${np} new patient${np===1?'':'s'}</span></div></div>
+  <div class="split"><div><h3 style="margin-bottom:6px">By procedure</h3><div class="scroll"><table><thead><tr><th>Procedure</th><th class="n">Count</th><th class="n">Amount</th></tr></thead><tbody>${Object.entries(by).sort((a,b)=>b[1].amt-a[1].amt).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.n}</td><td class="n">${peso(v.amt)}</td></tr>`).join('')||'<tr><td colspan="3" class="sample">No sales.</td></tr>'}</tbody></table></div></div>
+  <div><h3 style="margin-bottom:6px">By dentist</h3><table><thead><tr><th>Dentist</th><th class="n">Patients</th><th class="n">Billed</th><th class="n">Share</th></tr></thead><tbody>${Object.entries(bd).sort((a,b)=>b[1].amt-a[1].amt).map(([k,v])=>`<tr><td>${esc(k?stfName(k):'Not set')}</td><td class="n">${v.n}</td><td class="n">${peso(v.amt)}</td><td class="n">${peso(v.c)}</td></tr>`).join('')}</tbody></table>
+  <h3 style="margin:18px 0 6px">By payment</h3><table><tbody>${Object.entries(bp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${peso(v)}</td></tr>`).join('')}</tbody></table></div></div>`}
+
+function vSettings(){const B=SET(),fb=(()=>{try{return localStorage.getItem('dentalbiz-fb')||''}catch(e){return ''}})();
+  const where=mode==='live'?(FIREBASE_CONFIG||fb?'Synced online with Firebase. All phones share the same data.':'Saved in the Claude artifact database.'):mode==='local'?'Saved on this device only.':'Demo mode, not saving.';
+  return `<div class="bar"><h2>Settings</h2></div><div class="set">
+  <section><h3>Clinic details for receipts</h3>
+   <div class="two"><label>Clinic name<input id="s-name" value="${esc(B.name)}" placeholder="Dental Clinic Business"></label><label>Owner or registered name<input id="s-owner" value="${esc(B.owner)}"></label></div>
+   <label>Address<input id="s-address" value="${esc(B.address)}"></label>
+   <div class="two"><label>TIN<input id="s-tin" value="${esc(B.tin)}" placeholder="000-000-000-00000"></label><label>Contact number or email<input id="s-contact" value="${esc(B.contact)}"></label></div>
+   <div class="two"><label>Next receipt number<input type="number" min="1" id="s-nextNo" value="${+B.nextNo||1}"></label></div>
+   <label>Receipt footer<textarea id="s-footer" rows="2" placeholder="This is not an official receipt.">${esc(B.footer)}</textarea></label>
+   <p class="sample" style="margin:0">A BIR official receipt needs your BIR registration (Authority to Print, or a POS/CRM accreditation with a Permit to Use). Until then, keep "This is not an official receipt." in the footer and issue the receipt from your BIR booklet.</p>
+   <div class="acts" style="justify-content:flex-start"><button class="btn pri" data-act="saveSet">Save details</button></div></section>
+  <section><h3>Owner PIN</h3><p class="sample" style="margin:0">When set, the Dentist, Front desk and Owner tabs ask for the PIN, so patients using the booking link only see the patient portal. This is a simple lock, not full security.</p>
+   <div class="two"><label>New PIN<input type="password" inputmode="numeric" id="s-pin" autocomplete="new-password"></label></div>
+   <div class="acts" style="justify-content:flex-start"><button class="btn" data-act="setPin">${B.pin?'Change PIN':'Set PIN'}</button>${B.pin?'<button class="btn bad" data-act="clearPin">Remove PIN</button>':''}</div></section>
+  <section><h3>Patient privacy</h3><p class="sample" style="margin:0">Dental records are sensitive personal information under the Data Privacy Act. Set a PIN, only give the Firebase link to your staff, ask every patient to agree to the privacy notice (the booking form and patient form do this), and download a backup regularly.</p></section>
+  <section><h3>Where your data is saved</h3><p style="margin:0"><b>${esc(where)}</b></p>${authUser?`<p class="sample" style="margin:0">Signed in as ${esc(authUser.email)} (${esc(authRole)}). Access is controlled by the Firestore security rules.</p>`:''}
+   ${mode==='local'?`<p class="sample" style="margin:0">On this device only, bookings made on patients' phones do not reach the front desk. Fix it for free with Firebase (Spark plan): create a project at console.firebase.google.com, add a Web app, turn on Cloud Firestore, then paste the config below. To make it work for everyone, also paste it into FIREBASE_CONFIG at the top of index.html.</p>`:''}
+   <label>Firebase web config<textarea id="s-fb" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'>${esc(fb)}</textarea></label>
+   <div class="acts" style="justify-content:flex-start"><button class="btn" data-act="fbSave">Connect</button>${fb?'<button class="btn bad" data-act="fbClear">Disconnect</button>':''}</div></section>
+  <section><h3>Backup</h3><p class="sample" style="margin:0">Download everything as one file and keep it in Google Drive. Restore replaces what is on this device.</p>
+   <div class="acts" style="justify-content:flex-start"><button class="btn pri" data-act="backup">Download backup</button><label class="btn" style="display:inline-flex;align-items:center;color:var(--ink)">Restore from backup<input type="file" accept="application/json,.json" data-restore hidden></label></div></section>
+  ${mode==='local'?`<section><h3>Start over</h3><div class="acts" style="justify-content:flex-start"><button class="btn" data-act="seedAgain">Replace with sample clinic</button><button class="btn bad" data-act="wipe">Erase all data on this device</button></div></section>`:''}
+  </div>`}
+
+function vMyDay(){const st=get('staff',me),t=today();
+  if(authRole==='dentist'&&!st)return '<div class="empty">Your account is not linked to a staff record yet. Ask the clinic owner to link it in Staff.</div>';
+  const pick=authRole==='dentist'?'':`<label style="max-width:360px;margin-bottom:14px">I am<select data-f="me">${opts(activeStaff(),me,'Choose your name')}</select></label>`;
+  if(!st)return `<div class="bar"><h2>My day</h2></div>${pick}`;
+  const a=S.attendance.find(x=>x.staffId===st.id&&x.date===t),bs=sorted(S.bookings.filter(b=>b.date===t&&(st.kind!=='dentist'||b.staffId===st.id)&&!['cancelled','noshow'].includes(b.status)),'time');
+  return `<div class="bar"><h2>Hi, ${esc(st.name)}</h2></div>${pick}
+  <div class="hero" style="margin-bottom:18px"><p style="margin:0 0 6px">${esc(fmtDL(t))} · shift ${esc(shiftTxt(st,t)||'not set')}</p><h3 style="font-size:24px">${a?(a.out?`Clocked out at ${fmtT(a.out)}`:`Clocked in at ${fmtT(a.in)}`):'Not clocked in yet'}</h3><div class="acts" style="justify-content:flex-start;margin-top:12px">${!a?'<button class="btn acc" data-act="clock" data-k="in">Clock in</button>':!a.out?'<button class="btn acc" data-act="clock" data-k="out">Clock out</button>':''}</div></div>
+  <h3 style="margin-bottom:6px">${st.kind==='dentist'?'My patients today':'Clinic patients today'}</h3>${bs.length?`<ul class="day">${bs.map(b=>{const p=get('patients',b.patientId);return `<li><time>${fmtT(b.time)}</time><div><b>${esc(patName(b.patientId))}</b><p>${esc(procName(b.procId))}${b.chair?' · '+esc(b.chair):''}${st.kind!=='dentist'?' · '+esc(stfName(b.staffId)):''}${b.notes?' · '+esc(b.notes):''}</p>${flagHTML(p)}</div><div class="rowacts"><span class="pill ${b.status==='done'?'ok':b.status==='requested'?'req':''}">${esc(b.status)}</span>${p?`<button class="btn sm" data-act="openPat" data-id="${p.id}">Chart</button>`:''}${b.status==='confirmed'?`<button class="btn sm" data-act="bkSt" data-id="${b.id}" data-s="arrived">Arrived</button>`:''}${['confirmed','arrived'].includes(b.status)&&st.kind==='dentist'?`<button class="btn sm pri" data-act="bkDone" data-id="${b.id}">Done + note</button>`:''}</div></li>`}).join('')}</ul>`:'<p class="sample">No patients booked today.</p>'}`}
+
+function vPHome(){if(authRole==='patient'&&!(get('patients',myUser.patientId)||S.patients[0]))return '<div class="empty">Your patient record could not be loaded. Please contact the clinic.</div>';const p=authRole==='patient'?(get('patients',myUser.patientId)||S.patients[0]):pl.phone&&S.patients.find(x=>digits(x.phone)===digits(pl.phone)&&(!x.bday||x.bday===pl.bday));
+  if(!p)return `<div class="bar"><h2>My dental account</h2></div><div class="card" style="max-width:520px"><p style="margin-top:0">See your appointments, balance and next cleaning. Type the mobile number and birthday you gave the clinic.</p><div class="two"><label>Mobile number<input id="l-phone" inputmode="tel" value="${esc(pl.phone)}" placeholder="0917 000 0000"></label><label>Birthday<input type="date" id="l-bday" value="${esc(pl.bday)}"></label></div>${pl.phone?'<p class="warn">We could not find that number and birthday. Check them, or book your first visit.</p>':''}<div class="acts"><button class="btn" data-act="view" data-v="book">Book a visit</button><button class="btn pri" data-act="login">Show my account</button></div></div>`;
+  const up=sorted(S.bookings.filter(b=>b.patientId===p.id&&b.date>=today()&&['requested','confirmed'].includes(b.status)),'date'),lc=lastCleaning(p.id),pls=S.plans.filter(x=>x.patientId===p.id&&x.status!=='closed'),tp=(p.tplan||[]).filter(x=>x.status!=='done'),hist=S.sales.filter(s=>s.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  return `<div class="hero" style="margin-bottom:18px"><p style="margin:0">Welcome back</p><h2 style="font-size:30px;margin:4px 0 8px">${esc(p.name)}</h2><p style="margin:0">${lc?`Next cleaning due ${esc(fmtDL(addMonths(lc,6)))}`:'Book your first cleaning with us.'}</p><div class="acts" style="justify-content:flex-start;margin-top:12px"><button class="btn acc" data-act="view" data-v="book">Book a visit</button></div></div>
+  <div class="split"><div><h3 style="margin-bottom:6px">Upcoming</h3>${up.length?`<ul class="day">${up.map(b=>`<li><time style="font-size:17px">${esc(fmtD(b.date))}</time><div><b>${fmtT(b.time)} · ${esc(procName(b.procId))}</b><p>${esc(b.staffId?stfName(b.staffId):'Any dentist')}</p></div><span class="pill ${b.status==='requested'?'req':'ok'}">${b.status==='requested'?'Waiting for clinic':'Confirmed'}</span></li>`).join('')}</ul>`:'<p class="sample">No upcoming appointments.</p>'}
+   ${tp.length?`<h3 style="margin:18px 0 6px">Your treatment plan</h3><table><tbody>${tp.map(x=>`<tr><td>${esc(procName(x.procId))}${x.tooth?' · tooth '+esc(x.tooth):''}</td><td class="n">${peso(x.price)}</td></tr>`).join('')}<tr class="sum"><td>Estimate</td><td class="n">${peso(tp.reduce((a,x)=>a+(+x.price||0),0))}</td></tr></tbody></table>`:''}</div>
+  <div>${pls.length?`<h3 style="margin-bottom:6px">Payment plans</h3>${pls.map(x=>`<div class="mist" style="margin-bottom:8px"><b>${esc(x.name)}</b><p style="margin:4px 0">Balance <b>${peso(planBal(x))}</b> of ${peso(x.total)} · ${peso(x.monthly)} a month</p><p class="sample" style="margin:0">Next payment due ${esc(fmtD(planDue(x)))}</p></div>`).join('')}`:''}
+   <h3 style="margin:${pls.length?18:0}px 0 6px">Recent visits</h3>${hist.length?`<ul class="day">${hist.map(s=>`<li><time style="font-size:17px">${esc(fmtD(s.date))}</time><div><b>${esc(s.lines.map(l=>l.name).join(', '))}</b></div><b>${peso(s.total)}</b></li>`).join('')}</ul>`:'<p class="sample">No visits yet.</p>'}
+   ${authRole==='patient'?'':'<p class="sample" style="margin-top:14px">Not you? <button class="btn sm" data-act="logout">Change number</button></p>'}</div></div>`}
+
+function vBook(){if(bk.done){const b=bk.done;return `<div class="card" style="max-width:560px"><h2 style="margin-bottom:10px">Request sent!</h2><p>${esc(procName(b.procId))} on <b>${esc(fmtDL(b.date))}</b> at <b>${fmtT(b.time)}</b>${b.staffId?' with '+esc(stfName(b.staffId)):''}.</p><p>The clinic will confirm by text or call. ${SET().contact?'Questions? Contact '+esc(SET().contact)+'.':''}</p><div class="acts"><button class="btn" data-act="bkAgain">Book another</button><button class="btn pri" data-act="view" data-v="phome">My account</button></div></div>`}
+  const ps=sorted(S.procs.filter(x=>x.book)),pr=get('procs',bk.procId),days=[...Array(21)].map((_,i)=>addDays(today(),i)).filter(d=>dentists().some(s=>!s.shifts||s.shifts[pd(d).getDay()]));
+  const times=pr?SLOTS.filter(t=>(bk.date!==today()||toMin(t)>toMin(nowHM())+60)&&toMin(t)+(+pr.mins||30)<=CLOSE&&(bk.staffId==='any'?freeDentists(bk.date,t,pr.id).length:freeDentists(bk.date,t,pr.id).some(s=>s.id===bk.staffId))):[];
+  return `<div class="bar"><h2>Book a visit</h2></div><div class="split"><div>
+  <p class="lbl">1. What do you need?</p><div class="svcgrid">${ps.map(s=>`<button class="svc" data-act="bkProc" data-id="${s.id}" aria-pressed="${bk.procId===s.id}" style="${bk.procId===s.id?'border:2px solid var(--field);background:var(--mist)':''}"><b>${esc(s.name)}</b><span>${s.mins} min · from ${peso(s.price)}</span></button>`).join('')}</div>
+  ${pr?`<p class="lbl" style="margin-top:16px">2. Dentist</p><div class="chips"><button class="chip" data-act="bkStaff" data-id="any" aria-pressed="${bk.staffId==='any'}">Any dentist</button>${dentists().map(s=>`<button class="chip" data-act="bkStaff" data-id="${s.id}" aria-pressed="${bk.staffId===s.id}">${esc(s.name)}</button>`).join('')}</div>
+  <p class="lbl" style="margin-top:16px">3. Date</p><div class="chips">${days.map(d=>`<button class="chip" data-act="bkDate" data-d="${d}" aria-pressed="${bk.date===d}">${esc(fmtD(d))}</button>`).join('')}</div>
+  <p class="lbl" style="margin-top:16px">4. Time</p>${times.length?`<div class="chips">${times.map(t=>`<button class="chip" data-act="bkTime" data-t="${t}" aria-pressed="${bk.time===t}">${fmtT(t)}</button>`).join('')}</div>`:'<p class="sample">No free time that day. Try another date or dentist.</p>'}`:''}</div>
+  <div class="card"><h3 style="margin-bottom:10px">Your details</h3>${authRole==='patient'?`<p style="margin:0">Booking as <b>${esc((get('patients',myUser.patientId)||S.patients[0]||{}).name)}</b></p>`:`<div class="two"><label>Full name<input data-bk="name" value="${esc(bk.name)}" autocomplete="name"></label><label>Mobile number<input data-bk="phone" inputmode="tel" value="${esc(bk.phone)}" autocomplete="tel"></label><label>Birthday<input type="date" data-bk="bday" value="${esc(bk.bday)}"></label><label>Email (optional)<input type="email" data-bk="email" value="${esc(bk.email)}" autocomplete="email"></label></div>`}
+   <fieldset style="margin-top:12px"><legend>Health check</legend><p class="sample" style="margin:0">Tick any that apply. This keeps your treatment safe.</p><div class="checks">${CONDS.map(c=>`<label class="ck"><input type="checkbox" data-bkc="${esc(c)}"${bk.conds.includes(c)?' checked':''}> ${esc(c)}</label>`).join('')}</div><label>Allergies (medicine, latex, anesthesia)<input data-bk="allergies" value="${esc(bk.allergies)}" placeholder="None"></label></fieldset>
+   <label style="margin-top:12px">Message to the clinic (optional)<textarea data-bk="notes" rows="2" placeholder="e.g. toothache on the lower left">${esc(bk.notes)}</textarea></label>
+   <label class="ck" style="margin-top:12px"><input type="checkbox" data-bkagree${bk.agree?' checked':''}> I agree that ${esc(SET().name||'the clinic')} may collect and use my personal and health information for my dental care, following the Data Privacy Act of 2012.</label>
+   ${pr&&bk.time?`<p style="margin:12px 0 0"><b>${esc(pr.name)}</b> · ${esc(fmtD(bk.date))} at ${fmtT(bk.time)}</p>`:''}
+   <button class="btn acc" style="width:100%;margin-top:12px;min-height:52px" data-act="bkSend">Request appointment</button></div></div>`}
+
+function vEmpty(){return `<div class="empty" style="max-width:560px;margin:auto"><h2 style="margin-bottom:8px">Welcome to Dental Clinic Business</h2><p>Start with a sample clinic to explore, or start blank and add your own dentists and prices.</p><div class="acts" style="justify-content:center"><button class="btn" data-act="startBlank">Start blank</button><button class="btn pri" data-act="seedAgain">Load sample clinic</button></div></div>`}
+
+const VFN={dash:vDash,schedule:vSchedule,pos:vPOS,patients:vPatients,messages:vMessages,hmo:vHMO,staff:vStaff,payroll:vPayroll,procs:vProcs,inventory:vInventory,expenses:vExpenses,reports:vReports,settings:vSettings,myday:vMyDay,phome:vPHome,book:vBook};
+function render(){
+  if(!authRole&&role!=='patient'&&SET().pin&&!unlocked&&mode!=='loading'){role='patient';view=location.hash==='#book'?'book':'phome'}
+  $('#bname').textContent=SET().name||'Dental Clinic Business';
+  if(mode==='login'||mode==='pending'){$('#roles').innerHTML=authUser?'<button data-act="signOut">Sign out</button>':'';$('#nav').innerHTML='';$('#main').innerHTML=mode==='login'?vLogin():vPending();return}
+  const ar=allowedRoles();$('#roles').innerHTML=(ar.length>1?Object.entries(ROLES).filter(([k])=>ar.includes(k)).map(([k,[l]])=>`<button data-act="role" data-r="${k}" aria-pressed="${k===role}">${l}</button>`).join(''):'')+(authUser?'<button data-act="signOut">Sign out</button>':'');
+  const r=reqs().length,low=lowItems().length+expItems().length,pc=S.claims.filter(c=>c.status==='Pending').length;
+  $('#nav').innerHTML=ROLES[role][1].map(v=>`<button data-act="view" data-v="${v}"${v===view?' aria-current="page"':''}>${VIEWS[v]}${v==='schedule'&&r?`<span class="badge">${r}</span>`:''}${v==='inventory'&&low?`<span class="badge">${low}</span>`:''}${v==='hmo'&&pc?`<span class="badge">${pc}</span>`:''}</button>`).join('');
+  const a=document.activeElement,m=$('#main');
+  if(a&&m.contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&!['button','checkbox','file'].includes(a.type)&&a.id!=='pq'){pending=true;return}
+  pending=false;
+  if(mode==='loading'){m.innerHTML='<p>Loading the clinic…</p>';return}
+  if(mode==='error'){m.innerHTML=`<div class="empty">Saved data could not be loaded. Check your connection, then open the page again.${authMsg?'<br><small>'+esc(authMsg)+'</small>':''}</div>`;return}
+  if((mode==='live'||mode==='local')&&!blank&&!S.staff.length&&!S.procs.length&&role!=='patient'&&(!authRole||authRole==='owner')){m.innerHTML=vEmpty();return}
+  const banner=mode==='local'&&role!=='patient'?'<p class="sample">Saved on this device only. To share one database with the front desk and patients\' phones, set up free sync in Owner › Settings.</p>':(S.staff.some(s=>s.sample)?'<p class="sample">Sample clinic data; all names and figures are made up.</p>':'');
+  m.innerHTML=banner+VFN[view]();
+  if(view==='patients'&&!cur){const s=$('#pq');if(s&&qFocus){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}
+}
+let qFocus=false;
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!$('#modal').contains(document.activeElement))render()},0));
+
+/* ---------- modal ---------- */
+function modal(title,body,wide){const o=$('#modal');o.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}"${wide?' style="width:min(760px,100%)"':''}><header><h3>${esc(title)}</h3><button class="btn sm" data-act="close" aria-label="Close">✕</button></header>${body}</div>`;o.hidden=false;const f=o.querySelector('input:not([type=checkbox]),select,textarea');f&&f.focus()}
+function close(){$('#modal').hidden=true;$('#modal').innerHTML='';if(pending)render()}
+const V=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const C=id=>!!document.getElementById(id)?.checked;
+
+function bkModal(b){const isNew=!b.id;b={status:'confirmed',chair:'',notes:'',...b};const pr=get('procs',b.procId);
+  modal(isNew?'New appointment':'Appointment',`<div class="two"><label>Patient<select id="m-pat">${opts(sorted(S.patients),b.patientId,'Choose patient')}<option value="__new">+ New patient</option></select></label><label>Procedure<select id="m-proc">${opts(sorted(S.procs),b.procId,'Choose procedure')}</select></label></div>
+  <div class="two" id="m-newp" hidden><label>New patient name<input id="m-nn"></label><label>Mobile<input id="m-np" inputmode="tel"></label></div>
+  <div class="two"><label>Dentist<select id="m-st">${opts(dentists(),b.staffId,'Any')}</select></label><label>Chair<select id="m-ch"><option value="">Auto</option>${sopts(CHAIRS,b.chair)}</select></label><label>Date<input type="date" id="m-d" value="${b.date}"></label><label>Time<select id="m-t">${SLOTS.map(t=>`<option value="${t}"${t===b.time?' selected':''}>${fmtT(t)}</option>`).join('')}</select></label></div>
+  <label>Status<select id="m-s">${['requested','confirmed','arrived','done','noshow','cancelled'].map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></label>
+  <label>Notes<textarea id="m-n" rows="2">${esc(b.notes)}</textarea></label>
+  ${b.patientId?`<p style="margin:0">${flagHTML(get('patients',b.patientId))}</p>`:''}
+  <p class="warn" id="m-warn"></p>
+  <div class="acts">${isNew?'':`<button class="btn bad l" data-act="delBk" data-id="${b.id}">Delete</button><button class="btn" data-act="openPat" data-id="${esc(b.patientId)}">Chart</button><button class="btn" data-act="toPOS" data-id="${b.id}">Bill</button>`}<button class="btn pri" data-act="saveBk" data-id="${esc(b.id||'')}">Save</button></div>`);
+  const chk=()=>{const x=bkForm(b.id);$('#m-newp').hidden=$('#m-pat').value!=='__new';const w=x.procId?conflicts(x):[];const st=get('staff',x.staffId);if(st&&x.procId&&!onShift(st,x.date,x.time,get('procs',x.procId)?.mins))w.push(`${st.name} is not on shift then`);$('#m-warn').textContent=w.join('. ')};
+  ['m-pat','m-proc','m-st','m-ch','m-d','m-t'].forEach(i=>$('#'+i).addEventListener('change',chk));chk()}
+function bkForm(id){const o=id?get('bookings',id):{};return{...(o||{}),id:id||uid(),patientId:V('m-pat'),procId:V('m-proc'),staffId:V('m-st'),chair:V('m-ch'),date:V('m-d'),time:V('m-t'),status:V('m-s'),notes:V('m-n'),source:o?.source||'desk'}}
+
+function patModal(p){const isNew=!p.id;p={conds:[],...p};
+  modal(isNew?'New patient':'Patient details',`<div class="two"><label>Full name<input id="p-name" value="${esc(p.name)}"></label><label>Mobile<input id="p-phone" inputmode="tel" value="${esc(p.phone)}"></label><label>Birthday<input type="date" id="p-bday" value="${esc(p.bday)}"></label><label>Sex<select id="p-sex">${sopts(['','Female','Male'],p.sex||'')}</select></label><label>Email<input type="email" id="p-email" value="${esc(p.email)}"></label><label>Occupation<input id="p-occ" value="${esc(p.occupation)}"></label></div>
+  <label>Address<input id="p-addr" value="${esc(p.address)}"></label>
+  <div class="two"><label>HMO<select id="p-hmo"><option value="">None</option>${sopts(HMOS,p.hmo)}</select></label><label>HMO card no.<input id="p-hmono" value="${esc(p.hmoNo)}"></label><label>Emergency contact<input id="p-emer" value="${esc(p.emergency)}" placeholder="Name and number"></label></div>
+  <fieldset><legend>Medical history</legend><div class="checks">${CONDS.map((c,i)=>`<label class="ck"><input type="checkbox" id="p-c${i}"${(p.conds||[]).includes(c)?' checked':''}> ${esc(c)}</label>`).join('')}</div>
+   <label>Allergies<input id="p-alg" value="${esc(p.allergies)}" placeholder="e.g. Penicillin, latex, lidocaine"></label><label>Maintenance medicines<input id="p-meds" value="${esc(p.meds)}"></label></fieldset>
+  <label>Notes<textarea id="p-notes" rows="2">${esc(p.notes)}</textarea></label>
+  <label class="ck"><input type="checkbox" id="p-priv"${p.privacyAt?' checked':''}> Patient agreed to the clinic's data privacy notice</label>
+  <div class="acts">${isNew?'':`<button class="btn bad l" data-act="delPat" data-id="${p.id}">Delete</button>`}<button class="btn pri" data-act="savePat" data-id="${esc(p.id||'')}">Save</button></div>`,true)}
+
+function noteModal(n){const isNew=!n.id;n={date:today(),staffId:me&&get('staff',me)?.kind==='dentist'?me:'',text:'',teeth:'',procId:'',...n};
+  modal(isNew?'Treatment note':'Edit treatment note',`<div class="two"><label>Date<input type="date" id="n-d" value="${n.date}"></label><label>Dentist<select id="n-st">${opts(dentists(),n.staffId,'Choose')}</select></label><label>Procedure<select id="n-proc">${opts(sorted(S.procs),n.procId,'—')}</select></label><label>Tooth no.<input id="n-teeth" value="${esc(n.teeth)}" placeholder="e.g. 36, 37"></label></div>
+  <label>Findings and treatment done<textarea id="n-text" rows="5" placeholder="Chief complaint, findings, anesthesia used, treatment, medicines given, next visit">${esc(n.text)}</textarea></label>
+  <div class="acts">${isNew?'':`<button class="btn bad l" data-act="delNote" data-id="${n.id}">Delete</button>`}<button class="btn pri" data-act="saveNote" data-id="${esc(n.id||'')}" data-p="${esc(n.patientId)}" data-bk="${esc(n.bookingId||'')}">Save note</button></div>`)}
+
+function sigInit(){const c=$('#sig');if(!c)return;const r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;const x=c.getContext('2d');x.scale(2,2);x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#111';let on=false;c.dataset.blank='1';
+  const P=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.addEventListener('pointerdown',e=>{on=true;c.setPointerCapture(e.pointerId);const[a,b]=P(e);x.beginPath();x.moveTo(a,b)});
+  c.addEventListener('pointermove',e=>{if(!on)return;const[a,b]=P(e);x.lineTo(a,b);x.stroke();c.dataset.blank='0'});
+  c.addEventListener('pointerup',()=>on=false)}
+
+function rcptText(s){const B=SET(),k=s;const L=[];L.push(B.name||'Dental Clinic Business');if(B.owner)L.push(B.owner);if(B.address)L.push(B.address);if(B.tin)L.push('TIN '+B.tin);if(B.contact)L.push(B.contact);L.push('','Receipt no. '+pad6(s.no||0),fmtDL(s.date)+' '+fmtT(s.time),'Patient: '+patName(s.patientId),s.staffId?'Dentist: '+stfName(s.staffId):'','-'.repeat(32));
+  s.lines.forEach(l=>{L.push(`${l.qty} x ${l.name}${l.tooth?' (#'+l.tooth+')':''}`);L.push(' '.repeat(4)+peso(l.price*l.qty).padStart(28))});L.push('-'.repeat(32));
+  const row=(a,b)=>L.push(a+b.padStart(32-a.length));row('Subtotal',peso(s.subtotal));if(s.discAmt)row(`Discount (${s.discName||''} ${s.disc}%)`,'-'+peso(s.discAmt));row('TOTAL',peso(s.total));if(s.hmoAmt)row('HMO '+s.hmo,'-'+peso(s.hmoAmt));row('Paid ('+s.pay+')',peso(collected(s)));if(s.ref)L.push('Ref: '+s.ref);if(s.loa)L.push('LOA: '+s.loa);
+  s.lines.filter(l=>l.kind==='plan').forEach(l=>{const x=get('plans',l.id);if(x)L.push('',`${x.name} balance: ${peso(planBal(x))}`)});
+  L.push('',B.footer||'This is not an official receipt.','Thank you! Keep smiling.');return L.filter(v=>v!=null).join('\n')}
+function rcptModal(s){modal('Receipt',`<pre class="rcpt">${esc(rcptText(s))}</pre><div class="acts"><button class="btn" data-act="copy" data-t="${esc(rcptText(s))}">Copy</button><button class="btn pri" data-act="print">Print</button></div>`)}
+
+async function hashPin(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dentalbiz:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p:'+p}}
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1100,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+async function savePatTeeth(p,n,t){const T={...(p.teeth||{})};if(t.s==='ok'&&!t.n)delete T[n];else T[n]=t;await save('patients',{...p,teeth:T})}
+function goPOS(){role=role==='admin'||role==='desk'?role:'desk';view='pos';cur='';close();render();scrollTo(0,0)}
+
+/* ---------- actions ---------- */
+const A={
+  role:d=>{if(authRole&&!allowedRoles().includes(d.r))return;if(!authRole&&d.r!=='patient'&&SET().pin&&!unlocked)return modal('Enter PIN',`<label>Owner PIN<input type="password" inputmode="numeric" id="m-pin" autocomplete="current-password"></label><div class="acts"><button class="btn pri" data-act="pinOK" data-r="${esc(d.r)}">Unlock</button></div>`);role=d.r;view=ROLES[role][1][0];cur='';try{localStorage.setItem('dentalbiz-role',role)}catch(e){}render()},
+  pinOK:async d=>{if(await hashPin(V('m-pin'))!==SET().pin)return toast('Wrong PIN');unlocked=true;try{sessionStorage.setItem('dentalbiz-ok','1')}catch(e){}close();A.role(d)},
+  view:d=>{if(authRole&&authRole!=='owner'&&!ROLES[role][1].includes(d.v))return;if(!ROLES[role][1].includes(d.v)){if(ROLES.patient[1].includes(d.v))role='patient';else if(role!=='patient'&&ROLES.admin[1].includes(d.v))role='admin'}view=ROLES[role][1].includes(d.v)?d.v:ROLES[role][1][0];cur='';close();render();scrollTo(0,0)},
+  day:d=>{day=d.d==='0'?today():addDays(day,+d.d);render()},
+  slot:(d,el,e)=>{if(e.target!==el)return;const y=e.clientY-el.getBoundingClientRect().top;const t=Math.min(CLOSE-SLOT,OPEN+Math.floor(y/ROW)*SLOT);bkModal({staffId:d.staff,date:day,time:toHM(t)})},
+  newBk:()=>bkModal({date:day,time:'09:00'}),
+  openBk:d=>bkModal({...get('bookings',d.id)}),
+  saveBk:async d=>{const b=bkForm(d.id);if(!b.procId)return toast('Choose a procedure');if(b.patientId==='__new'){const n=V('m-nn');if(!n)return toast('Enter the patient name');const p={id:uid(),name:n,phone:V('m-np'),since:today(),conds:[]};await save('patients',p);b.patientId=p.id}if(!b.patientId)return toast('Choose a patient');if(!b.staffId){const f=freeDentists(b.date,b.time,b.procId)[0];if(f)b.staffId=f.id}if(!b.chair)b.chair=freeChair(b.date,b.time,b.procId);close();await save('bookings',b);toast('Appointment saved')},
+  delBk:d=>{if($('#m-warn').dataset.sure!=='1'){$('#m-warn').dataset.sure='1';$('#m-warn').textContent='Tap Delete again to remove this appointment.';return}close();del('bookings',d.id);toast('Appointment deleted')},
+  confirmBk:async d=>{const b={...get('bookings',d.id)};if(!b.staffId){const f=freeDentists(b.date,b.time,b.procId)[0];if(f)b.staffId=f.id}if(!b.chair)b.chair=freeChair(b.date,b.time,b.procId);b.status='confirmed';await save('bookings',b);const p=get('patients',b.patientId);toast('Confirmed');if(p?.phone)modal('Let the patient know',`<p style="margin:0">Send ${esc(p.name)} a confirmation text:</p><pre class="rcpt">${esc(fill(TPL().rem,p,{date:fmtD(b.date),time:fmtT(b.time),dentist:stfName(b.staffId)}))}</pre><div class="acts"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="${smsHref(p.phone,fill(TPL().rem,p,{date:fmtD(b.date),time:fmtT(b.time),dentist:stfName(b.staffId)}))}">Open SMS</a></div>`)},
+  declineBk:async d=>{await save('bookings',{...get('bookings',d.id),status:'cancelled'});toast('Request declined')},
+  bkSt:async d=>{await save('bookings',{...get('bookings',d.id),status:d.s});toast('Marked '+d.s)},
+  bkDone:d=>{const b=get('bookings',d.id);noteModal({patientId:b.patientId,staffId:b.staffId,procId:b.procId,bookingId:b.id})},
+  toPOS:d=>{const b=get('bookings',d.id),s=get('procs',b.procId);cart={...newCart(),patientId:b.patientId,staffId:b.staffId,bookingId:b.id,lines:s?[{kind:'proc',id:s.id,name:s.name,price:+s.price,qty:1,tooth:''}]:[]};const p=get('patients',b.patientId);if(p?.hmo){cart.hmo=p.hmo}goPOS()},
+  addLine:d=>{const o=get(d.kind==='proc'?'procs':'products',d.id);if(!o)return;const l=cart.lines.find(x=>x.id===o.id&&x.kind===d.kind&&!x.tp);if(l&&d.kind==='product')l.qty++;else cart.lines.push({kind:d.kind,id:o.id,name:o.name,price:+o.price||0,qty:1,tooth:''});render()},
+  addTp:d=>{const p=get('patients',cart.patientId),x=(p?.tplan||[]).find(y=>y.id===d.id);if(!x||cart.lines.some(l=>l.tp===x.id))return;cart.lines.push({kind:'proc',id:x.procId,name:procName(x.procId),price:+x.price||0,qty:1,tooth:x.tooth||'',tp:x.id});render()},
+  addPlanPay:d=>{const x=get('plans',d.id);if(!x||cart.lines.some(l=>l.kind==='plan'&&l.id===x.id))return;cart.lines.push({kind:'plan',id:x.id,name:x.name+' payment',price:Math.min(+x.monthly||planBal(x),planBal(x)),qty:1});render()},
+  qty:d=>{const l=cart.lines[+d.i];l.qty+=+d.d;if(l.qty<1)cart.lines.splice(+d.i,1);render()},
+  rmLine:d=>{cart.lines.splice(+d.i,1);render()},
+  pay:d=>{cart.pay=d.p;render()},
+  clearCart:()=>{cart=newCart();render()},
+  checkout:async()=>{const c=cart,k=cartCalc(c);if(!c.lines.length)return;if(c.lines.some(l=>l.kind==='plan')&&!c.patientId)return toast('Choose the patient');if(c.lines.some(l=>l.kind==='proc')&&!c.staffId)return toast('Choose the dentist');if(c.hmoOn&&!c.patientId)return toast('Choose the patient for the HMO claim');
+    const B=SET(),no=+B.nextNo||S.sales.reduce((a,s)=>Math.max(a,+s.no||0),0)+1,p=get('patients',c.patientId);
+    const s={id:uid(),no,date:today(),time:nowHM(),ts:Date.now(),patientId:c.patientId,staffId:c.staffId,lines:c.lines.map(l=>({...l})),subtotal:k.sub,disc:k.pct,discName:c.discName,discAmt:k.d,total:k.total,pay:c.pay,ref:c.ref,bookingId:c.bookingId,hmoAmt:k.hmo,hmo:k.hmo?(c.hmo||p?.hmo||HMOS[0]):'',loa:k.hmo?c.loa:''};
+    await save('sales',s);await save('settings',{...B,id:'biz',nextNo:no+1});
+    if(k.hmo)await save('claims',{id:uid(),saleId:s.id,patientId:s.patientId,hmo:s.hmo,loa:s.loa,amount:k.hmo,status:'Pending',date:s.date});
+    for(const l of c.lines){if(l.kind==='plan'){const x=get('plans',l.id);if(x){const pays=[...(x.payments||[]),{date:s.date,amount:l.price,saleId:s.id}];const nx={...x,payments:pays};if(planBal(nx)<=0)nx.status='closed';await save('plans',nx)}}
+      if(l.kind==='product'){const pr=get('products',l.id);if(pr){await save('products',{...pr,stock:fmtN((+pr.stock||0)-l.qty)});await save('stocklog',{id:uid(),productId:pr.id,qty:-l.qty,reason:'Sold, receipt '+pad6(no),date:s.date,ts:Date.now()})}}}
+    const tps=c.lines.filter(l=>l.tp).map(l=>l.tp);if(p&&tps.length){const P=get('patients',p.id);await save('patients',{...P,tplan:(P.tplan||[]).map(x=>tps.includes(x.id)?{...x,status:'done',done:s.date}:x)})}
+    if(c.bookingId){const b=get('bookings',c.bookingId);if(b&&b.status!=='done')await save('bookings',{...b,status:'done'})}
+    cart=newCart();render();rcptModal(get('sales',s.id))},
+  rcpt:d=>rcptModal(get('sales',d.id)),
+  print:()=>window.print(),
+  copy:d=>copyText(d.t),
+  close:()=>close(),
+  /* patients */
+  openPat:d=>{if(!d.id||!get('patients',d.id))return;cur=d.id;ctab='chart';if(!ROLES[role][1].includes('patients')){role='admin'}view='patients';close();render();scrollTo(0,0)},
+  back:()=>{cur='';render()},
+  ctab:d=>{ctab=d.t;render()},
+  newPat:()=>patModal({}),
+  editPat:d=>patModal({...get('patients',d.id)}),
+  savePat:async d=>{const name=V('p-name');if(!name)return toast('Enter the name');const o=d.id?get('patients',d.id):{};const p={...(o||{}),id:d.id||uid(),name,phone:V('p-phone'),bday:V('p-bday'),sex:V('p-sex'),email:V('p-email'),occupation:V('p-occ'),address:V('p-addr'),hmo:V('p-hmo'),hmoNo:V('p-hmono'),emergency:V('p-emer'),conds:CONDS.filter((c,i)=>C('p-c'+i)),allergies:V('p-alg'),meds:V('p-meds'),notes:V('p-notes'),since:o?.since||today()};p.privacyAt=C('p-priv')?(o?.privacyAt||today()):'';close();await save('patients',p);if(!d.id){cur=p.id;ctab='info';view='patients';render()}toast('Patient saved')},
+  delPat:d=>{const w=$('.dlg .acts .bad');if(w.dataset.sure!=='1'){w.dataset.sure='1';w.textContent='Tap again to delete';return}close();cur='';del('patients',d.id);toast('Patient deleted')},
+  bookPat:d=>{close();bkModal({patientId:d.id,date:today(),time:'09:00'})},
+  billPat:d=>{cart={...newCart(),patientId:d.id,hmo:get('patients',d.id)?.hmo||''};goPOS()},
+  kid:async()=>{const p=get('patients',cur);await save('patients',{...p,kid:!p.kid})},
+  tooth:d=>{const p=get('patients',cur),t=(p.teeth||{})[d.n]||{};modal('Tooth '+d.n,`<p class="lbl" style="margin:0">Condition</p><div class="chips">${Object.entries(TST).map(([k,[l,c]])=>`<button class="chip" data-act="tst" data-k="${k}" aria-pressed="${(t.s||'ok')===k}"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};border:1px solid var(--line);margin-right:6px;vertical-align:-1px"></i>${l}</button>`).join('')}</div><input type="hidden" id="t-s" value="${t.s||'ok'}">
+   <label>Note<input id="t-n" value="${esc(t.n)}" placeholder="e.g. MO surface, sensitive to cold"></label>
+   <fieldset><legend>Add to treatment plan</legend><div class="two"><label>Procedure<select id="t-proc">${opts(sorted(S.procs),'','No, just save')}</select></label></div></fieldset>
+   <div class="acts"><button class="btn pri" data-act="saveTooth" data-n="${d.n}">Save</button></div>`)},
+  tst:(d,el)=>{$('#t-s').value=d.k;document.querySelectorAll('[data-act=tst]').forEach(b=>b.setAttribute('aria-pressed',b===el))},
+  saveTooth:async d=>{const p=get('patients',cur);const pid=V('t-proc');let P={...p};const T={...(p.teeth||{})};const t={s:V('t-s'),n:V('t-n')};if(t.s==='ok'&&!t.n)delete T[d.n];else T[d.n]=t;P.teeth=T;if(pid){const pr=get('procs',pid);P.tplan=[...(p.tplan||[]),{id:uid(),tooth:d.n,procId:pid,price:+pr.price||0,status:'planned',date:today()}]}close();await save('patients',P);toast(pid?'Saved and added to plan':'Saved')},
+  printChart:()=>{const p=get('patients',cur);modal('Dental chart',`<div class="doc" style="white-space:normal"><h3 style="color:#111">${esc(SET().name||'Dental Clinic Business')}</h3><p>${esc(p.name)} · ${esc(fmtDL(today()))}</p>${odontogram(p)}<p>${Object.entries(p.teeth||{}).map(([n,t])=>`#${n}: ${esc((TST[t.s]||TST.ok)[0])}${t.n?' ('+esc(t.n)+')':''}`).join(' · ')}</p></div><div class="acts"><button class="btn pri" data-act="print">Print</button></div>`,true)},
+  newNote:d=>noteModal({patientId:d.id}),
+  editNote:d=>noteModal({...get('notes',d.id)}),
+  saveNote:async d=>{const text=V('n-text');if(!text)return toast('Write the note');const o=d.id?get('notes',d.id):{};const n={...(o||{}),id:d.id||uid(),patientId:o?.patientId||d.p,date:V('n-d'),staffId:V('n-st'),procId:V('n-proc'),teeth:V('n-teeth'),text};close();await save('notes',n);if(d.bk){const b=get('bookings',d.bk);if(b)await save('bookings',{...b,status:'done'})}toast('Note saved')},
+  delNote:d=>{close();del('notes',d.id)},
+  newTp:d=>modal('Add to treatment plan',`<div class="two"><label>Procedure<select id="tp-proc">${opts(sorted(S.procs),'','Choose')}</select></label><label>Tooth no.<input id="tp-tooth"></label><label>Price<input type="number" id="tp-price" placeholder="Uses price list if blank"></label></div><label>Note<input id="tp-note"></label><div class="acts"><button class="btn pri" data-act="saveTp" data-id="${d.id}">Add</button></div>`),
+  saveTp:async d=>{const pid=V('tp-proc');if(!pid)return toast('Choose a procedure');const p=get('patients',d.id);const price=V('tp-price')!==''?+V('tp-price'):+get('procs',pid).price;close();await save('patients',{...p,tplan:[...(p.tplan||[]),{id:uid(),procId:pid,tooth:V('tp-tooth'),price,note:V('tp-note'),status:'planned',date:today()}]})},
+  tpDone:async d=>{const p=get('patients',cur);await save('patients',{...p,tplan:p.tplan.map(x=>x.id===d.id?{...x,status:'done',done:today()}:x)})},
+  tpDel:async d=>{const p=get('patients',cur);await save('patients',{...p,tplan:p.tplan.filter(x=>x.id!==d.id)})},
+  billTp:d=>{const p=get('patients',d.id);cart={...newCart(),patientId:p.id,hmo:p.hmo||'',lines:(p.tplan||[]).filter(x=>x.status!=='done').map(x=>({kind:'proc',id:x.procId,name:procName(x.procId),price:+x.price||0,qty:1,tooth:x.tooth||'',tp:x.id}))};goPOS()},
+  quote:d=>{const p=get('patients',d.id),B=SET(),tp=(p.tplan||[]).filter(x=>x.status!=='done');const t=[B.name||'Dental Clinic Business',B.address||'',B.contact||'','','TREATMENT ESTIMATE',fmtDL(today()),'Patient: '+p.name,'-'.repeat(32),...tp.flatMap(x=>[procName(x.procId)+(x.tooth?' (#'+x.tooth+')':''),peso(x.price).padStart(32)]),'-'.repeat(32),'TOTAL'+peso(tp.reduce((a,x)=>a+(+x.price||0),0)).padStart(27),'','Prices are estimates and may change after','examination. Installment plans available.'].filter((v,i)=>v!==''||i>2).join('\n');modal('Treatment estimate',`<pre class="rcpt">${esc(t)}</pre><div class="acts"><button class="btn" data-act="copy" data-t="${esc(t)}">Copy</button><button class="btn pri" data-act="print">Print</button></div>`)},
+  viewImg:d=>{const x=get('images',d.id);modal(x.label||'Image',`<img src="${x.data}" alt="${esc(x.label)}" style="width:100%;border-radius:12px"><p class="sample" style="margin:0">${esc(fmtDL(x.date))}</p><div class="acts"><button class="btn bad l" data-act="delImg" data-id="${x.id}">Delete</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;color:inherit" href="${x.data}" download="${esc((x.label||'xray').replace(/[^\w-]+/g,'-'))}.jpg">Download</a></div>`,true)},
+  delImg:(d,el)=>{if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to delete';return}close();del('images',d.id)},
+  newConsent:d=>{const p=get('patients',d.id);modal('Consent form',`<div class="two"><label>Form<select id="c-type">${Object.entries(CONSENTS).map(([k,[l]])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Dentist<select id="c-st">${opts(dentists(),me&&get('staff',me)?.kind==='dentist'?me:'')}</select></label><label>Tooth / area<input id="c-teeth" placeholder="e.g. 38"></label></div>
+   <label>Text (you can edit)<textarea id="c-text" rows="6"></textarea></label>
+   <p class="lbl" style="margin:0">Patient signature</p><canvas class="sig" id="sig" aria-label="Signature pad"></canvas>
+   <div class="two"><label>Witness<input id="c-wit"></label></div>
+   <div class="acts"><button class="btn l" data-act="sigClear">Clear signature</button><button class="btn pri" data-act="saveConsent" data-id="${p.id}">Save signed form</button></div>`,true);
+   const upd=()=>{$('#c-text').value=fill(CONSENTS[V('c-type')][1],p,{name:p.name,dentist:stfName(V('c-st'))||'the dentist',teeth:V('c-teeth')||'as discussed'})};['c-type','c-st','c-teeth'].forEach(i=>$('#'+i).addEventListener('input',upd));$('#c-type').addEventListener('change',upd);$('#c-st').addEventListener('change',upd);upd();sigInit()},
+  sigClear:()=>{const c=$('#sig');c.getContext('2d').clearRect(0,0,c.width,c.height);c.dataset.blank='1'},
+  saveConsent:async d=>{const c=$('#sig');if(c.dataset.blank==='1')return toast('Ask the patient to sign');const x={id:uid(),patientId:d.id,type:V('c-type'),title:CONSENTS[V('c-type')][0],text:V('c-text'),staffId:V('c-st'),witness:V('c-wit'),date:today(),sig:c.toDataURL('image/png')};close();await save('consents',x);toast('Signed form saved')},
+  viewConsent:d=>{const x=get('consents',d.id),p=get('patients',x.patientId);modal(x.title,`<div class="doc"><b>${esc(SET().name||'Dental Clinic Business')}</b>\n${esc(x.title.toUpperCase())} CONSENT\n\n${esc(x.text)}\n\nPatient: ${esc(p?.name)}   Date: ${esc(fmtDL(x.date))}<img src="${x.sig}" alt="Patient signature">Dentist: ${esc(stfName(x.staffId))}${x.witness?'\nWitness: '+esc(x.witness):''}</div><div class="acts"><button class="btn pri" data-act="print">Print</button></div>`,true)},
+  newPlan:d=>modal('Installment plan',`<div class="two"><label>Plan name<input id="pl-name" placeholder="e.g. Braces, Dentures" value="Braces"></label><label>Total price<input type="number" id="pl-total" value="45000"></label><label>Downpayment<input type="number" id="pl-down" value="10000"></label><label>Monthly payment<input type="number" id="pl-mon" value="2000"></label><label>Start date<input type="date" id="pl-start" value="${today()}"></label></div><label class="ck"><input type="checkbox" id="pl-paydown" checked> Collect the downpayment now</label><div class="acts"><button class="btn pri" data-act="savePlan" data-p="${d.id}">Save plan</button></div>`),
+  editPlan:d=>{const x=get('plans',d.id);modal('Edit plan',`<div class="two"><label>Plan name<input id="pl-name" value="${esc(x.name)}"></label><label>Total price<input type="number" id="pl-total" value="${+x.total}"></label><label>Downpayment<input type="number" id="pl-down" value="${+x.down}"></label><label>Monthly payment<input type="number" id="pl-mon" value="${+x.monthly}"></label><label>Start date<input type="date" id="pl-start" value="${x.start}"></label></div><div class="acts"><button class="btn bad l" data-act="delPlan" data-id="${x.id}">Delete</button><button class="btn pri" data-act="savePlan" data-id="${x.id}">Save</button></div>`)},
+  savePlan:async d=>{const o=d.id?get('plans',d.id):null;const x={...(o||{}),id:d.id||uid(),patientId:o?.patientId||d.p,name:V('pl-name')||'Installment',total:+V('pl-total')||0,down:+V('pl-down')||0,monthly:+V('pl-mon')||0,start:V('pl-start')||today(),payments:o?.payments||[],status:o?.status||'open'};const now=!o&&C('pl-paydown')&&x.down>0;close();await save('plans',x);if(now){cart={...newCart(),patientId:x.patientId,lines:[{kind:'plan',id:x.id,name:x.name+' downpayment',price:x.down,qty:1}]};goPOS()}else toast('Plan saved')},
+  delPlan:(d,el)=>{if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to delete';return}close();del('plans',d.id)},
+  collectPlan:d=>{const x=get('plans',d.id);cart={...newCart(),patientId:x.patientId,lines:[{kind:'plan',id:x.id,name:x.name+' payment',price:Math.min(+x.monthly||planBal(x),planBal(x)),qty:1}]};goPOS()},
+  /* messages */
+  msgTab:d=>{msgTab=d.t;render()},
+  saveTpl:async()=>{await save('settings',{id:'tpl',rem:V('t-rem'),recall:V('t-recall'),bal:V('t-bal'),bday:V('t-bday')});toast('Templates saved')},
+  /* hmo */
+  hmoF:d=>{hmoF=d.s;render()},
+  claimSt:async d=>{const c=get('claims',d.id);await save('claims',{...c,status:d.s,paidDate:d.s==='Paid'?today():c.paidDate||''});toast('Claim marked '+d.s)},
+  hmoCSV:()=>download('hmo-claims.csv',csv([['Date','Patient','HMO','LOA','Amount','Status','Paid date','Receipt no'],...S.claims.map(c=>[c.date,patName(c.patientId),c.hmo,c.loa,c.amount,c.status,c.paidDate||'',pad6(get('sales',c.saleId)?.no||0)])])),
+  /* staff and payroll */
+  newStaff:()=>staffModal({}),
+  editStaff:d=>staffModal({...get('staff',d.id)}),
+  saveStaff:async d=>{const name=V('s-n');if(!name)return toast('Enter the name');const o=d.id?get('staff',d.id):{};const sh={};WD.forEach((w,i)=>{const a=V('sh-a'+i),b=V('sh-b'+i);sh[i]=C('sh-on'+i)&&a&&b?a+'-'+b:''});const s={...(o||{}),id:d.id||uid(),name,kind:V('s-kind'),role:V('s-role'),prc:V('s-prc'),phone:V('s-ph'),rate:+V('s-rate')||0,daily:+V('s-daily')||0,color:V('s-col'),active:C('s-act'),shifts:sh};close();await save('staff',s);toast('Saved')},
+  pp:d=>{pperiod=d.p;render()},
+  payCSV:()=>{const[a,b]=periodRange();download(`payroll-${a}-to-${b}.csv`,csv([['Name','Role','Days','Daily rate','Basic','Share %','Share','Total'],...activeStaff().map(payRow).map(r=>[r.st.name,r.st.role,r.days,r.st.daily||0,r.base,r.st.rate||0,r.comm,r.total])]))},
+  slip:d=>{const r=payRow(get('staff',d.id)),[a,b]=periodRange();const t=[SET().name||'Dental Clinic Business','PAYSLIP',`${fmtDL(a)} to ${fmtDL(b)}`,'',r.st.name+(r.st.role?' · '+r.st.role:''),'-'.repeat(32),`Days worked: ${r.days}`,`Basic (${peso(r.st.daily||0)}/day)`+peso(r.base).padStart(10),`Dentist share (${r.st.rate||0}%)`+peso(r.comm).padStart(8),'-'.repeat(32),'TOTAL PAY'+peso(r.total).padStart(23)].join('\n');modal('Payslip',`<pre class="rcpt">${esc(t)}</pre><div class="acts"><button class="btn" data-act="copy" data-t="${esc(t)}">Copy</button><button class="btn pri" data-act="print">Print</button></div>`)},
+  clock:async d=>{const t=today(),id=me+'_'+t,a=get('attendance',id)||{id,staffId:me,date:t};if(d.k==='in')a.in=nowHM();else a.out=nowHM();await save('attendance',a);toast(d.k==='in'?'Clocked in':'Clocked out')},
+  /* procedures */
+  newProc:()=>procModal({}),
+  editProc:d=>procModal({...get('procs',d.id)}),
+  saveProc:async d=>{const name=V('r-n');if(!name)return toast('Enter the name');const o=d.id?get('procs',d.id):{};close();await save('procs',{...(o||{}),id:d.id||uid(),name,mins:+V('r-m')||30,price:+V('r-p')||0,perTooth:C('r-pt'),book:C('r-b'),recall:C('r-rc'),consent:V('r-c')});toast('Saved')},
+  delProc:d=>{close();del('procs',d.id)},
+  /* inventory */
+  invTab:d=>{invTab=d.t;render()},
+  newProd:()=>prodModal({}),
+  editProd:d=>prodModal({...get('products',d.id)}),
+  saveProd:async d=>{const name=V('i-n');if(!name)return toast('Enter the name');const o=d.id?get('products',d.id):{};const st=+V('i-s')||0;close();const p={...(o||{}),id:d.id||uid(),name,cat:V('i-c'),unit:V('i-u'),stock:st,min:+V('i-m')||0,price:+V('i-p')||0,expiry:V('i-e')};await save('products',p);if(!d.id&&st)await save('stocklog',{id:uid(),productId:p.id,qty:st,reason:'Starting stock',date:today(),ts:Date.now()});toast('Saved')},
+  delProd:d=>{close();del('products',d.id)},
+  adj:d=>{const p=get('products',d.id);modal('Stock in or out: '+p.name,`<p style="margin:0">Now: <b>${fmtN(p.stock)} ${esc(p.unit||'')}</b></p><div class="two"><label>Change (use minus to remove)<input type="number" step="any" id="a-q" placeholder="e.g. 10 or -2"></label><label>Reason<select id="a-r">${sopts(['Delivery','Used in clinic','Expired','Damaged','Count correction'])}</select></label><label>New expiry date (optional)<input type="date" id="a-e" value="${esc(p.expiry)}"></label></div><div class="acts"><button class="btn pri" data-act="saveAdj" data-id="${p.id}">Save</button></div>`)},
+  saveAdj:async d=>{const qn=+V('a-q');if(!qn)return toast('Enter the change');const p=get('products',d.id);close();await save('products',{...p,stock:fmtN((+p.stock||0)+qn),expiry:V('a-e')});await save('stocklog',{id:uid(),productId:p.id,qty:qn,reason:V('a-r'),date:today(),ts:Date.now()});toast('Stock updated')},
+  newSteril:()=>{const n=S.steril.reduce((a,x)=>Math.max(a,+x.cycle||0),0)+1;modal('Sterilization cycle',`<div class="two"><label>Date<input type="date" id="z-d" value="${today()}"></label><label>Time<input type="time" id="z-t" value="${nowHM()}"></label><label>Cycle no.<input type="number" id="z-c" value="${n}"></label><label>Temperature °C<input type="number" id="z-temp" value="134"></label><label>Minutes<input type="number" id="z-m" value="4"></label><label>Indicator result<select id="z-r">${sopts(['Pass','Fail'])}</select></label><label>Done by<select id="z-by">${opts(activeStaff(),me)}</select></label></div><label>Load<input id="z-l" value="Extraction kit, mirrors, probes, scalers, handpieces"></label><div class="acts"><button class="btn pri" data-act="saveSteril">Save</button></div>`)},
+  saveSteril:async()=>{const x={id:uid(),date:V('z-d'),time:V('z-t'),cycle:V('z-c'),temp:V('z-temp'),mins:V('z-m'),result:V('z-r'),staffId:V('z-by'),load:V('z-l')};close();await save('steril',x);toast(x.result==='Fail'?'Logged. Re-run the load before use.':'Cycle logged')},
+  sterCSV:()=>download('sterilization-log.csv',csv([['Date','Time','Cycle','Load','Temp C','Minutes','Result','By'],...S.steril.map(x=>[x.date,x.time,x.cycle,x.load,x.temp,x.mins,x.result,stfName(x.staffId)])])),
+  /* expenses */
+  newExp:()=>expModal({date:today()}),
+  editExp:d=>expModal({...get('expenses',d.id)}),
+  saveExp:async d=>{const amount=+V('e-a');if(!amount)return toast('Enter the amount');close();await save('expenses',{id:d.id||uid(),date:V('e-d'),cat:V('e-c'),amount,note:V('e-n'),via:V('e-v')});toast('Saved')},
+  delExp:d=>{close();del('expenses',d.id)},
+  salesCSV:()=>download(`sales-${month}.csv`,csv([['Receipt no','Date','Time','Patient','Dentist','Items','Subtotal','Discount','Total','HMO','HMO amount','Collected','Payment','Reference'],...S.sales.filter(s=>s.date.startsWith(month)).sort((a,b)=>(a.ts||0)-(b.ts||0)).map(s=>[pad6(s.no||0),s.date,s.time,patName(s.patientId),stfName(s.staffId),s.lines.map(l=>l.qty+' x '+l.name+(l.tooth?' #'+l.tooth:'')).join('; '),s.subtotal,s.discAmt||0,s.total,s.hmo||'',s.hmoAmt||0,collected(s),s.pay,s.ref||''])])),
+  /* settings */
+  saveSet:async()=>{await save('settings',{...SET(),id:'biz',name:V('s-name'),owner:V('s-owner'),address:V('s-address'),tin:V('s-tin'),contact:V('s-contact'),nextNo:+V('s-nextNo')||1,footer:V('s-footer')});toast('Saved')},
+  setPin:async()=>{const p=V('s-pin');if(p.length<4)return toast('Use at least 4 digits');await save('settings',{...SET(),id:'biz',pin:await hashPin(p)});unlocked=true;try{sessionStorage.setItem('dentalbiz-ok','1')}catch(e){}toast('PIN set')},
+  clearPin:async()=>{const B={...SET()};delete B.pin;await save('settings',{...B,id:'biz'});toast('PIN removed')},
+  fbSave:()=>{const t=V('s-fb');let c;try{c=JSON.parse(t.replace(/^[^{]*/,'').replace(/[^}]*$/,'').replace(/(\w+)\s*:/g,'"$1":').replace(/""/g,'"').replace(/'/g,'"'))}catch(e){return toast('That does not look like a Firebase config')}if(!c.projectId)return toast('Missing projectId');try{localStorage.setItem('dentalbiz-fb',JSON.stringify(c))}catch(e){}location.reload()},
+  fbClear:()=>{try{localStorage.removeItem('dentalbiz-fb')}catch(e){}location.reload()},
+  backup:()=>download(`dental-clinic-backup-${today()}.json`,JSON.stringify(S),true),
+  seedAgain:async()=>{const d=sample();blank=false;if(db){for(const c of COLS){if(c==='users')continue;for(const o of d[c]||[]){await db.collection(c).doc(o.id).set(c==='staff'?noPay(o):o)}}}COLS.forEach(c=>S[c]=d[c]||[]);mergePay();persist();render();toast('Sample clinic loaded')},
+  startBlank:()=>{blank=true;render()},
+  wipe:(d,el)=>{if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to erase everything';return}COLS.forEach(c=>S[c]=[]);persist();render();toast('Erased')},
+  /* patient portal */
+  login:()=>{pl={phone:V('l-phone'),bday:V('l-bday')};try{localStorage.setItem('dentalbiz-me',JSON.stringify(pl))}catch(e){}render()},
+  logout:()=>{pl={phone:'',bday:''};try{localStorage.removeItem('dentalbiz-me')}catch(e){}render()},
+  bkProc:d=>{bk.procId=d.id;bk.time='';render()},
+  bkStaff:d=>{bk.staffId=d.id;bk.time='';render()},
+  bkDate:d=>{bk.date=d.d;bk.time='';render()},
+  bkTime:d=>{bk.time=d.t;render()},
+  bkAgain:()=>{bk.done=null;bk.time='';render()},
+  bkSend:async()=>{if(!bk.procId||!bk.time)return toast('Choose the procedure, date and time');if(authRole!=='patient'&&(!bk.name||digits(bk.phone).length<10))return toast('Enter your name and mobile number');if(!bk.agree)return toast('Please agree to the privacy notice');
+    let p=authRole==='patient'?(get('patients',myUser.patientId)||S.patients[0]):S.patients.find(x=>digits(x.phone)===digits(bk.phone));
+    if(!p&&authRole==='patient')return toast('Your patient record could not be loaded');
+    if(!p){p={id:uid(),name:bk.name,phone:bk.phone,email:bk.email,bday:bk.bday,conds:bk.conds,allergies:bk.allergies,since:today(),privacyAt:today(),source:'online'};await save('patients',p)}
+    else if(!p.privacyAt)await save('patients',{...p,privacyAt:today()});
+    const hn=[bk.conds.length?'Health: '+bk.conds.join(', '):'',bk.allergies?'Allergy: '+bk.allergies:''].filter(Boolean).join(' · ');
+    const b={id:uid(),patientId:p.id,procId:bk.procId,staffId:bk.staffId==='any'?'':bk.staffId,date:bk.date,time:bk.time,status:'requested',chair:'',notes:[bk.notes,hn].filter(Boolean).join(' · '),source:'online'};
+    await save('bookings',b);pl={phone:bk.phone,bday:p.bday||bk.bday};try{localStorage.setItem('dentalbiz-me',JSON.stringify(pl))}catch(e){}bk.done=b;render();scrollTo(0,0)}
+};
+function staffModal(s){const isNew=!s.id;s={kind:'dentist',color:COLORS[S.staff.length%COLORS.length],active:true,shifts:null,...s};
+  modal(isNew?'Add staff':s.name,`<div class="two"><label>Name<input id="s-n" value="${esc(s.name)}" placeholder="Dr. Juan dela Cruz"></label><label>Type<select id="s-kind"><option value="dentist"${s.kind==='dentist'?' selected':''}>Dentist (shows on schedule)</option><option value="staff"${s.kind!=='dentist'?' selected':''}>Assistant or front desk</option></select></label><label>Position<input id="s-role" value="${esc(s.role)}" placeholder="Associate dentist"></label><label>PRC license no.<input id="s-prc" value="${esc(s.prc)}"></label><label>Mobile<input id="s-ph" value="${esc(s.phone)}"></label><label>Dentist share % (commission)<input type="number" id="s-rate" value="${+s.rate||0}"></label><label>Daily rate<input type="number" id="s-daily" value="${+s.daily||0}"></label><label>Color<input type="color" id="s-col" value="${col(s.color)}" style="padding:2px"></label></div>
+  <fieldset><legend>Clinic days and hours</legend>${WD.map((w,i)=>{const v=s.shifts?s.shifts[i]:(i===0?'':'09:00-18:00');const[a,b]=(v||'09:00-18:00').split('-');return `<div class="two" style="grid-template-columns:4em 1fr 1fr;align-items:center"><label class="ck"><input type="checkbox" id="sh-on${i}"${v?' checked':''}> ${w}</label><input type="time" id="sh-a${i}" value="${a}" aria-label="${w} start"><input type="time" id="sh-b${i}" value="${b}" aria-label="${w} end"></div>`}).join('')}</fieldset>
+  <label class="ck"><input type="checkbox" id="s-act"${s.active!==false?' checked':''}> Active</label>
+  <div class="acts"><button class="btn pri" data-act="saveStaff" data-id="${esc(s.id||'')}">Save</button></div>`,true)}
+function procModal(s){modal(s.id?s.name:'New procedure',`<div class="two"><label>Name<input id="r-n" value="${esc(s.name)}"></label><label>Minutes<input type="number" id="r-m" value="${+s.mins||30}"></label><label>Price<input type="number" id="r-p" value="${+s.price||0}"></label><label>Consent form<select id="r-c"><option value="">None</option>${Object.entries(CONSENTS).map(([k,[l]])=>`<option value="${k}"${s.consent===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="ck"><input type="checkbox" id="r-pt"${s.perTooth?' checked':''}> Price is per tooth</label><label class="ck"><input type="checkbox" id="r-b"${s.book?' checked':''}> Patients can book this online</label><label class="ck"><input type="checkbox" id="r-rc"${s.recall?' checked':''}> Counts as a cleaning for the 6-month recall</label>
+  <div class="acts">${s.id?`<button class="btn bad l" data-act="delProc" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" data-act="saveProc" data-id="${esc(s.id||'')}">Save</button></div>`)}
+function prodModal(p){modal(p.id?p.name:'New item',`<div class="two"><label>Item<input id="i-n" value="${esc(p.name)}"></label><label>Category<select id="i-c">${sopts(ICATS,p.cat)}</select></label><label>Unit<input id="i-u" value="${esc(p.unit||'pcs')}"></label><label>${p.id?'Stock':'Starting stock'}<input type="number" step="any" id="i-s" value="${+p.stock||0}"${p.id?' disabled':''}></label><label>Reorder when at or below<input type="number" step="any" id="i-m" value="${+p.min||0}"></label><label>Expiry date<input type="date" id="i-e" value="${esc(p.expiry)}"></label><label>Selling price (0 if not for sale)<input type="number" id="i-p" value="${+p.price||0}"></label></div>
+  ${p.id?'<p class="sample" style="margin:0">Use Stock in/out to change the count so it is recorded in the history.</p>':''}<div class="acts">${p.id?`<button class="btn bad l" data-act="delProd" data-id="${p.id}">Delete</button>`:''}<button class="btn pri" data-act="saveProd" data-id="${esc(p.id||'')}">Save</button></div>`);if(p.id)$('#i-s').value=+p.stock||0}
+function expModal(e){modal(e.id?'Expense':'New expense',`<div class="two"><label>Date<input type="date" id="e-d" value="${e.date}"></label><label>Category<select id="e-c">${sopts(ECATS,e.cat)}</select></label><label>Amount<input type="number" id="e-a" value="${e.amount||''}"></label><label>Paid by<select id="e-v">${sopts(PAY,e.via||'Cash')}</select></label></div><label>Note<input id="e-n" value="${esc(e.note)}"></label><div class="acts">${e.id?`<button class="btn bad l" data-act="delExp" data-id="${e.id}">Delete</button>`:''}<button class="btn pri" data-act="saveExp" data-id="${esc(e.id||'')}">Save</button></div>`)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='INPUT'&&el.type==='checkbox'&&el.dataset.act==='kid'){A.kid();return}const f=A[el.dataset.act];if(f){if(el.tagName==='BUTTON'||el.tagName==='TR'||el.tagName==='A')e.preventDefault();f(el.dataset,el,e)}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)close();if(e.key==='Enter'&&e.target.closest&&e.target.closest('tr.click'))e.target.click()});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='pq'){q=t.value;$('#plist').innerHTML=patRows();return}
+  if(t.dataset.bk){bk[t.dataset.bk]=t.value;return}
+  if(t.dataset.line!=null){cart.lines[+t.dataset.line].tooth=t.value;return}
+  if(t.dataset.amt!=null){cart.lines[+t.dataset.amt].price=Math.max(0,+t.value||0);return}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.bkc!=null){const c=t.dataset.bkc;bk.conds=t.checked?[...bk.conds,c]:bk.conds.filter(x=>x!==c);return}
+  if(t.hasAttribute('data-bkagree')){bk.agree=t.checked;return}
+  if(t.dataset.amt!=null){render();return}
+  const f=t.dataset.f;if(f){const v=t.type==='checkbox'?t.checked:t.value;
+    if(f==='day'){if(v)day=v}else if(f==='month'){if(v)month=v}else if(f==='pmonth'){if(v)pmonth=v}else if(f==='me'){me=v;try{localStorage.setItem('dentalbiz-staff',me)}catch(e){}}
+    else{cart[f]=v;if(f==='discName'){const x=DISCS.find(y=>y[0]===v);cart.disc=x?x[1]:0}if(f==='patientId'){const p=get('patients',v);cart.hmo=p?.hmo||'';cart.lines=cart.lines.filter(l=>l.kind!=='plan'&&!l.tp)}if(f==='hmoOn'&&v&&!cart.hmo){cart.hmo=get('patients',cart.patientId)?.hmo||HMOS[0]}}
+    t.blur();pending=false;render();return}
+  if(t.dataset.up){const file=t.files[0];if(!file)return;try{const data=await shrink(file);const label=prompt('Label for this image','Periapical x-ray')||'Image';await save('images',{id:uid(),patientId:t.dataset.up,date:today(),label,data});toast('Image saved')}catch(err){toast('Could not read that image')}return}
+  if(t.hasAttribute('data-restore')){const file=t.files[0];if(!file)return;try{const d=JSON.parse(await file.text());COLS.forEach(c=>{if(Array.isArray(d[c]))S[c]=d[c]});if(db){for(const c of COLS){if(c==='users')continue;for(const o of S[c])await db.collection(c).doc(o.id).set(c==='staff'?noPay(o):o)}}mergePay();persist();render();toast('Backup restored')}catch(err){toast('That is not a backup file')}}});
+document.addEventListener('focusin',e=>{qFocus=e.target.id==='pq'});
+window.addEventListener('hashchange',()=>{if(location.hash==='#book'){role='patient';view='book';render()}});
+
+/* ---------- sample data (made up) ---------- */
+function sample(){let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(r()*a.length)];const t=today();
+  const procs=[['Consultation',30,300,1,0,''],['Oral prophylaxis (cleaning)',45,1000,1,1,''],['Tooth filling (composite)',45,1200,1,0,'general'],['Simple extraction',30,1000,1,0,'extraction'],['Wisdom tooth removal (odontectomy)',90,9000,0,0,'surgery'],['Root canal treatment',90,8000,0,0,'rct'],['Porcelain crown',60,12000,0,0,'general'],['Teeth whitening',90,10000,1,0,'general'],['Braces adjustment',30,1000,1,0,''],['Periapical x-ray',15,400,0,0,''],['Fluoride treatment',30,800,1,0,''],['Complete denture',60,15000,0,0,'general']].map(([name,mins,price,book,recall,consent],i)=>({id:'pr'+i,name,mins,price,book:!!book,recall:!!recall,consent,perTooth:[2,3,5,6].includes(i)}));
+  const dow=pd(t).getDay(),mkSh=(a,b,offs)=>Object.fromEntries(WD.map((w,i)=>[i,offs.includes(i)?'':a+'-'+b]));
+  const staff=[{name:'Dr. Maria Santos',kind:'dentist',role:'Clinic owner, general dentist',prc:'0123456',rate:0,daily:0,shifts:mkSh('09:00','18:00',[0])},{name:'Dr. Paolo Reyes',kind:'dentist',role:'Associate dentist',prc:'0145678',rate:40,daily:0,shifts:mkSh('10:00','18:00',[0,(dow+3)%7])},{name:'Dr. Kim Lim',kind:'dentist',role:'Orthodontist (visiting)',prc:'0156789',rate:50,daily:0,shifts:mkSh('13:00','18:00',[0,1,3,5].filter(x=>x!==dow))},{name:'Jen Cruz',kind:'staff',role:'Dental assistant',rate:0,daily:600,shifts:mkSh('08:30','18:00',[0])},{name:'Carlo Diaz',kind:'staff',role:'Front desk',rate:0,daily:550,shifts:mkSh('08:30','18:00',[0])}].map((s,i)=>({id:'st'+i,color:COLORS[i],active:true,sample:true,phone:'0917 555 03'+pad(10+i),...s}));
+  const names=[['Ana Reyes','F'],['Ben Cruz','M'],['Carla Santos','F'],['Dino Villanueva','M'],['Ella Tan','F'],['Faith Mendoza','F'],['Gino Bautista','M'],['Hazel Ramos','F'],['Ivan Garcia','M'],['Joy Aquino','F'],['Kevin Lopez','M'],['Lea Fernandez','F'],['Mark Dela Cruz','M'],['Nina Castillo','F'],['Oscar Salazar','M'],['Pia Navarro','F'],['Rico Domingo','M'],['Sara Mercado','F'],['Tony Pascual','M'],['Vina Soriano','F'],['Wendy Ocampo','F'],['Xavier Robles','M']];
+  const patients=names.map(([name,sx],i)=>({id:'pt'+i,name,sex:sx==='F'?'Female':'Male',phone:'0917 555 01'+pad(40+i),bday:(1975+Math.floor(r()*30))+'-'+pad(1+Math.floor(r()*12))+'-'+pad(1+Math.floor(r()*27)),conds:[],allergies:'',since:addDays(t,-200+i*8),privacyAt:addDays(t,-200+i*8),address:pick(['Quezon City','Marikina','Pasig','Caloocan','Manila'])}));
+  Object.assign(patients[0],{bday:'1990-'+t.slice(5,7)+'-21',email:'ana.sample@example.com',hmo:'Maxicare',hmoNo:'MX-0000-1111'});Object.assign(patients[2],{allergies:'Penicillin',conds:['Asthma']});Object.assign(patients[4],{conds:['High blood pressure','Taking blood thinners'],meds:'Losartan 50 mg'});Object.assign(patients[6],{hmo:'Intellicare',hmoNo:'IC-2222-3333'});Object.assign(patients[9],{conds:['Pregnant']});Object.assign(patients[10],{kid:true,bday:'2017-05-14',name:'Kevin Lopez (child)'});Object.assign(patients[5],{bday:'1988-'+t.slice(5,7)+'-03'});
+  patients[0].teeth={16:{s:'fil',n:'Occlusal composite'},26:{s:'car',n:'Distal caries'},36:{s:'rct',n:''},46:{s:'cro',n:'PFM crown'},48:{s:'ext',n:'Impacted'}};patients[0].tplan=[{id:'tp0',tooth:'26',procId:'pr2',price:1200,status:'planned',date:addDays(t,-7)},{id:'tp1',tooth:'48',procId:'pr4',price:9000,status:'planned',date:addDays(t,-7)}];
+  patients[1].teeth={11:{s:'cro',n:''},37:{s:'mis',n:''},14:{s:'car',n:''}};patients[1].tplan=[{id:'tp2',tooth:'14',procId:'pr2',price:1200,status:'planned',date:addDays(t,-3)}];
+  patients[3].teeth={18:{s:'mis'},28:{s:'mis'},38:{s:'mis'},48:{s:'mis'},25:{s:'fil'}};patients[7].teeth={21:{s:'car',n:'Mesial'},22:{s:'car'}};patients[10].teeth={54:{s:'car'},64:{s:'car'},74:{s:'fil'}};
+  const products=[['Lidocaine 2% cartridges','Anesthesia','boxes',3,4,0,addDays(t,40)],['Composite resin A2','Restorative','syringes',9,4,0,addDays(t,300)],['Bonding agent','Restorative','bottles',2,1,0,addDays(t,150)],['Exam gloves (M)','Disposables','boxes',12,6,0,''],['Face masks','Disposables','boxes',8,5,0,''],['Saliva ejectors','Disposables','packs',2,3,0,''],['Sterilization pouches','Infection control','boxes',5,3,0,''],['Surface disinfectant','Infection control','bottles',4,2,0,addDays(t,500)],['Ortho brackets set','Ortho','sets',6,2,0,''],['Orthodontic toothbrush','Retail','pcs',15,5,180,''],['Fluoride toothpaste','Retail','tubes',20,6,150,addDays(t,420)],['Dental floss','Retail','pcs',10,5,120,'']].map(([name,cat,unit,stock,min,price,expiry],i)=>({id:'it'+i,name,cat,unit,stock,min,price,expiry}));
+  const sales=[],bookings=[],notes=[],claims=[],stocklog=products.map((p,i)=>({id:'sl'+i,productId:p.id,qty:p.stock,reason:'Starting stock',date:addDays(t,-60),ts:pd(addDays(t,-60)).getTime()+i}));
+  const dent=['st0','st1'];
+  const mk=(date,time,pi,lines,sti,o)=>{o=o||{};const sub=lines.reduce((a,l)=>a+l.price*l.qty,0);const disc=o.disc||0,dA=Math.round(lines.filter(l=>l.kind!=='plan').reduce((a,l)=>a+l.price*l.qty,0)*disc/100),total=sub-dA;const s={id:'sa'+sales.length,date,time,ts:pd(date).getTime()+toMin(time)*6e4,patientId:patients[pi].id,staffId:sti,lines,subtotal:sub,disc,discName:disc?'Senior citizen':'None',discAmt:dA,total,pay:o.pay||pick(['Cash','Cash','GCash','GCash','Maya','Card']),hmoAmt:o.hmo||0,hmo:o.hmo?patients[pi].hmo:'',loa:o.hmo?'LOA-'+(10000+sales.length):''};sales.push(s);return s};
+  const L=(pi,tooth)=>({kind:'proc',id:procs[pi].id,name:procs[pi].name,price:procs[pi].price,qty:1,tooth:tooth||''});
+  // cleanings 6-7 months ago for recall list
+  [[1,-190],[3,-200],[5,-186],[8,-175],[11,-210]].forEach(([pi,d])=>mk(addDays(t,d),'10:00',pi,[L(1)],'st0'));
+  for(let k=45;k>=1;k--){const d=addDays(t,-k);if(pd(d).getDay()===0)continue;const n=4+Math.floor(r()*4);for(let j=0;j<n;j++){const pi=[0,2,4,6,7,9,10,5,8,12,13,14,15,16,17,18,19,20,21][Math.floor(r()*19)];const proc=pick([0,1,1,1,2,2,2,3,3,9,10,5,6,7,4,2,1,5]);const lines=[L(proc,[2,3,4,5,6].includes(proc)?pick(['14','15','24','36','46','38','48']):'')];if(r()<.15)lines.push({kind:'product',id:'it10',name:'Fluoride toothpaste',price:150,qty:1});const sti=pick(dent);const hm=patients[pi].hmo&&r()<.5?Math.min(1000,lines[0].price):0;const s=mk(d,toHM(OPEN+30+Math.floor(r()*14)*30),pi,lines,sti,{hmo:hm,disc:pi===4&&r()<.5?20:0});if(hm)claims.push({id:'cl'+claims.length,saleId:s.id,patientId:s.patientId,hmo:s.hmo,loa:s.loa,amount:hm,status:k>25?pick(['Paid','Paid','Submitted']):k>10?'Submitted':'Pending',date:d,paidDate:''});if(proc!==0&&r()<.6)notes.push({id:'nt'+notes.length,patientId:s.patientId,date:d,staffId:sti,procId:procs[proc].id,teeth:lines[0].tooth,text:pick(['Chief complaint: sensitivity to cold. Findings: caries. Lidocaine 1 carpule. Composite restoration done. Advised to avoid hard food for 24 hours.','Routine cleaning. Moderate calculus on lower anteriors. Scaling and polishing done. OHI given. Recall in 6 months.','Fluoride varnish applied. Advised no eating or drinking for 30 minutes.','Periapical x-ray taken. No periapical lesion seen.'])})}}
+  claims.forEach(c=>{if(c.status==='Paid')c.paidDate=addDays(c.date,20)});
+  // braces plans
+  const plans=[{id:'pl0',patientId:'pt7',name:'Braces (upper and lower)',total:45000,down:10000,monthly:2000,start:addDays(t,-150),payments:[],status:'open'},{id:'pl1',patientId:'pt3',name:'Complete denture',total:15000,down:5000,monthly:2500,start:addDays(t,-60),payments:[],status:'open'}];
+  [[0,-150,10000],[0,-120,2000],[0,-90,2000],[0,-60,2000],[0,-30,2000],[1,-60,5000],[1,-30,2500]].forEach(([pi,d,amt])=>{const x=plans[pi];const s=mk(addDays(t,d),'15:00',+x.patientId.slice(2),[{kind:'plan',id:x.id,name:x.name+(x.payments.length?' payment':' downpayment'),price:amt,qty:1}],pi===0?'st2':'st0');x.payments.push({date:s.date,amount:amt,saleId:s.id})});
+  const today8=[['09:00',0,1,'st0','done'],['09:30',2,2,'st1','done'],['10:30',4,3,'st0','arrived'],['11:00',6,0,'st1','confirmed'],['13:00',7,8,'st2','confirmed'],['14:00',9,1,'st0','confirmed'],['15:00',10,10,'st1','confirmed'],['16:00',11,0,'st0','requested'],['16:30',8,7,'','requested']];
+  today8.forEach(([time,pi,prI,sti,status],i)=>{const b={id:'bk'+i,patientId:patients[pi].id,procId:procs[prI].id,staffId:sti,chair:CHAIRS[i%3],date:t,time,status,notes:pi===9?'Pregnant, 2nd trimester':'',source:status==='requested'?'online':'desk'};bookings.push(b);if(status==='done'){const s=mk(t,time,pi,[L(prI,prI===2?'24':'')],sti||'st0');s.bookingId=b.id}});
+  [['09:30',6,1,'st0'],['10:00',2,0,'st1'],['13:30',5,1,'st0'],['14:00',0,2,'st1']].forEach(([time,pi,prI,sti],i)=>bookings.push({id:'bt'+i,patientId:patients[pi].id,procId:procs[prI].id,staffId:sti,chair:CHAIRS[i%3],date:addDays(t,1),time,status:'confirmed',notes:'',source:'desk'}));
+  const attendance=[];for(let k=14;k>=0;k--){const d=addDays(t,-k);if(pd(d).getDay()===0)continue;staff.forEach(st=>{if(st.shifts&&!st.shifts[pd(d).getDay()])return;if(k===0){if(st.id!=='st2')attendance.push({id:st.id+'_'+d,staffId:st.id,date:d,in:'08:'+pad(40+Math.floor(r()*19)),out:''});return}if(r()<.93)attendance.push({id:st.id+'_'+d,staffId:st.id,date:d,in:'08:'+pad(35+Math.floor(r()*24)),out:'18:'+pad(Math.floor(r()*30))})})}
+  const steril=[];let cy=100;for(let k=10;k>=1;k--){const d=addDays(t,-k);if(pd(d).getDay()===0)continue;['08:15','13:00','17:30'].forEach(tm=>steril.push({id:'zs'+cy,date:d,time:tm,cycle:String(++cy),temp:'134',mins:'4',result:'Pass',staffId:'st3',load:pick(['Extraction kit, mirrors, probes','Scalers, handpieces, burs','Mirrors, explorers, cotton pliers'])}))}
+  steril.push({id:'zs'+(++cy),date:t,time:'08:10',cycle:String(cy),temp:'134',mins:'4',result:'Pass',staffId:'st3',load:'Mirrors, probes, scalers'});
+  const ex=[],ms=t.slice(0,7),pm=addMonths(t,-1).slice(0,7);[ms,pm].forEach(m=>[['01','Rent',25000,'Clinic rent','Bank transfer'],['05','Utilities',6800,'Meralco and water','GCash'],['07','Dental supplies',9500,'Composite, gloves, masks','Cash'],['10','Lab fees',6000,'Crown and denture lab','Bank transfer'],['15','Marketing',1500,'Facebook boost','Card'],['20','Equipment and repairs',2500,'Compressor maintenance','Cash']].forEach(([d,cat,amount,note,via])=>{const date=m+'-'+d;if(date<=t)ex.push({id:'ex'+ex.length,date,cat,amount,note,via})}));
+  const images=[];
+  const consents=[];
+  sales.sort((a,b)=>a.ts-b.ts).forEach((x,i)=>x.no=i+1);
+  const settings=[{id:'biz',name:'Dental Clinic Business',owner:'Dr. Maria Santos',address:'2/F Sample Bldg., Quezon City',contact:'0917 000 0000',tin:'',nextNo:sales.length+1,footer:'This is not an official receipt.'}];
+  const busy=bookings.map(b=>({id:b.id,date:b.date,time:b.time,procId:b.procId,staffId:b.staffId,chair:b.chair,status:b.status})),pay=staff.map(x=>({id:x.id,rate:x.rate,daily:x.daily}));
+  return{procs,staff,patients,bookings,sales,products,attendance,expenses:ex,plans,claims,notes,images,consents,steril,stocklog,settings,busy,pay,users:[]}}
+
+/* ---------- boot ---------- */
+function colsFor(r){if(r==='owner')return COLS.map(c=>[c,null]);if(r==='desk')return COLS.filter(c=>!['pay','expenses'].includes(c)).map(c=>[c,null]);if(r==='dentist')return COLS.filter(c=>!['pay','expenses','users'].includes(c)).map(c=>[c,null]);
+  const u=authUser.uid;return [['procs',null],['staff',null],['settings',null],['busy',null],['patients',x=>x.where('uid','==',u)],['bookings',x=>x.where('puid','==',u)],['sales',x=>x.where('puid','==',u)],['plans',x=>x.where('puid','==',u)]]}
+function listen(list){unsubs.forEach(f=>f());unsubs=[];COLS.forEach(c=>S[c]=[]);const got=new Set();let settled=false;const timer=setTimeout(()=>{if(!settled){mode='error';render()}},15000);
+  list.forEach(([c,fq])=>{const ref=fq?fq(db.collection(c)):db.collection(c);unsubs.push(ref.onSnapshot(sn=>{S[c]=sn.docs.map(x=>{const v=x.data()||{};return{...v,id:v.id||x.id}});if(c==='staff'||c==='pay')mergePay();got.add(c);if(got.size===list.length&&!settled){settled=true;clearTimeout(timer);mode='live'}if(settled)render()},err=>{if(!settled){settled=true;clearTimeout(timer);mode='error';authMsg=c+': '+(err&&err.message||'no permission');render()}}))})}
+async function loadFB(cfg){const v='10.12.2';for(const f of ['app','auth','firestore']){if(f==='app'&&window.firebase)continue;await new Promise((ok,no)=>{const x=document.createElement('script');x.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${f}-compat.js`;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}if(!firebase.apps.length)firebase.initializeApp(cfg);return firebase.firestore()}
+function authErr(e){const c=e&&e.code||'';return ({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-login-credentials':'Wrong email or password.','auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/weak-password':'Use a password with at least 6 characters.','auth/invalid-email':'That email address is not valid.','auth/operation-not-allowed':'Turn on Email/Password sign-in in Firebase Authentication first.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many tries. Wait a few minutes.'})[c]||(e&&e.message)||'Something went wrong.'}
+async function afterAuth(u){authUser=u||null;if(u)loginTab='in';if(!u){authRole='';myUser=null;unsubs.forEach(f=>f());unsubs=[];COLS.forEach(c=>S[c]=[]);mode='login';render();return}
+  let d=null;try{d=await db.collection('users').doc(u.uid).get()}catch(e){}
+  myUser=d&&d.exists?d.data():null;
+  if(!myUser){authRole='';mode='login';authMsg='This account has no clinic access yet. Ask the clinic owner, or sign up again.';render();return}
+  authRole=myUser.role;authMsg='';
+  const map={owner:'admin',desk:'desk',dentist:'dentist',patient:'patient'};
+  if(!map[authRole]){mode='pending';render();return}
+  if(authRole!=='owner'){role=map[authRole];view=ROLES[role][1][0]}else if(role==='patient'||!ROLES[role]){role='admin';view='dash'}
+  if(authRole==='dentist')me=myUser.staffId||'';
+  if(authRole==='patient')view=location.hash==='#book'?'book':'phome';
+  mode='loading';render();listen(colsFor(authRole))}
+function vLogin(){const up=loginTab==='up';return `<div class="card" style="max-width:560px;margin:auto"><h2 style="margin-bottom:12px">${up?'Create an account':'Sign in'}</h2>
+  <div class="tabs"><button class="chip" data-act="loginTab" data-t="in" aria-pressed="${!up}">Sign in</button><button class="chip" data-act="loginTab" data-t="up" aria-pressed="${up}">Create account</button></div>
+  ${authMsg?`<p class="warn">${esc(authMsg)}</p>`:''}
+  ${up?`<label>I am a<select id="a-kind"><option value="patient">Patient</option><option value="staff">Clinic staff (dentist or front desk)</option></select></label><div class="two" style="margin-top:10px"><label>Full name<input id="a-name" autocomplete="name"></label><label>Mobile number<input id="a-phone" inputmode="tel" autocomplete="tel"></label><label>Birthday<input type="date" id="a-bday"></label></div>`:''}
+  <div class="two" style="margin-top:10px"><label>Email<input type="email" id="a-email" autocomplete="email"></label><label>Password<input type="password" id="a-pass" autocomplete="${up?'new-password':'current-password'}"></label></div>
+  ${up?`<label class="ck" style="margin-top:12px"><input type="checkbox" id="a-agree"> I agree that the clinic may collect and use my personal and health information for my dental care, following the Data Privacy Act of 2012.</label>`:''}
+  <div class="acts" style="margin-top:14px">${up?'':'<button class="btn l" data-act="forgot">Forgot password?</button>'}<button class="btn pri" data-act="${up?'signUp':'signIn'}">${up?'Create account':'Sign in'}</button></div>
+  <p class="sample" style="margin:12px 0 0">Staff accounts can be used after the clinic owner approves them.</p></div>`}
+function vPending(){return `<div class="empty" style="max-width:560px;margin:auto"><h2 style="margin-bottom:8px">Waiting for approval</h2><p>Your staff account (${esc(authUser&&authUser.email||'')}) is waiting for the clinic owner to approve it in Owner › Staff.</p><div class="acts" style="justify-content:center"><button class="btn" data-act="signOut">Sign out</button><button class="btn pri" data-act="recheck">Check again</button></div></div>`}
+Object.assign(A,{
+  loginTab:d=>{loginTab=d.t;authMsg='';render()},
+  signIn:async()=>{const e=V('a-email'),pw=$('#a-pass').value;if(!e||!pw)return toast('Enter your email and password');try{await firebase.auth().signInWithEmailAndPassword(e,pw)}catch(err){authMsg=authErr(err);render()}},
+  signUp:async()=>{const kind=V('a-kind'),name=V('a-name'),phone=V('a-phone'),email=V('a-email'),pw=$('#a-pass').value,bday=V('a-bday');if(!name||!email||pw.length<6)return toast('Enter your name, email and a password of at least 6 characters');if(!C('a-agree'))return toast('Please agree to the privacy notice');
+    signingUp=true;try{const cr=await firebase.auth().createUserWithEmailAndPassword(email,pw);const id=cr.user.uid;
+      await db.collection('users').doc(id).set(kind==='patient'?{id,role:'patient',name,phone,email,patientId:id}:{id,role:'pending',name,phone,email});
+      if(kind==='patient')await db.collection('patients').doc(id).set({id,uid:id,name,phone,email,bday,conds:[],allergies:'',since:today(),privacyAt:today(),source:'app'});
+      signingUp=false;await afterAuth(cr.user)}catch(err){signingUp=false;authMsg=authErr(err);render()}},
+  forgot:async()=>{const e=V('a-email');if(!e)return toast('Type your email first');try{await firebase.auth().sendPasswordResetEmail(e);toast('Password reset email sent')}catch(err){toast(authErr(err))}},
+  signOut:async()=>{try{await firebase.auth().signOut()}catch(e){}},
+  recheck:()=>afterAuth(firebase.auth().currentUser),
+  editUser:d=>{const u=get('users',d.id);modal('App account',`<p style="margin:0"><b>${esc(u.name)}</b> · ${esc(u.email)}</p><div class="two"><label>Access<select id="u-role">${[['pending','No access yet'],['desk','Front desk'],['dentist','Dentist'],['owner','Owner']].map(([k,l])=>`<option value="${k}"${u.role===k?' selected':''}>${l}</option>`).join('')}</select></label><label>Staff record<select id="u-st">${opts(sorted(S.staff),u.staffId||'','Not linked')}</select></label></div><p class="sample" style="margin:0">Dentists must be linked to their staff record to see their patients and clock in.</p><div class="acts"><button class="btn pri" data-act="saveUser" data-id="${u.id}">Save</button></div>`)},
+  saveUser:async d=>{const u=get('users',d.id),r=V('u-role'),st=V('u-st');if(r==='dentist'&&!st)return toast('Choose the dentist\'s staff record');close();await save('users',{...u,role:r,staffId:st});toast('Access updated')},
+  linkPat:d=>{const p=get('patients',d.id),apps=S.patients.filter(x=>x.uid&&x.id===x.uid&&x.id!==p.id);if(!apps.length)return toast('No new app accounts to link. Ask the patient to create an account first.');modal('Link app account',`<p style="margin:0">Choose the account ${esc(p.name)} made in the app. Its record will be merged into this one, so the patient sees their visits and balance.</p><label>App account<select id="lk">${apps.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.email||x.phone||'')}</option>`).join('')}</select></label><div class="acts"><button class="btn pri" data-act="doLink" data-id="${p.id}">Link and merge</button></div>`)},
+  doLink:async d=>{const p=get('patients',d.id),a=get('patients',V('lk'));if(!p||!a)return;close();
+    await save('patients',{...p,uid:a.uid,email:p.email||a.email||'',phone:p.phone||a.phone||'',bday:p.bday||a.bday||'',privacyAt:p.privacyAt||a.privacyAt||''});
+    try{if(db)await db.collection('users').doc(a.uid).update({patientId:p.id})}catch(e){toast('Could not update the account: '+(e&&e.message||''))}
+    for(const c of ['bookings','sales','plans'])for(const o of S[c].filter(x=>x.patientId===a.id||x.patientId===p.id))await save(c,{...o,patientId:p.id});
+    for(const c of ['notes','images','consents','claims'])for(const o of S[c].filter(x=>x.patientId===a.id))await save(c,{...o,patientId:p.id});
+    await del('patients',a.id);toast('App account linked')}
+});
+(async()=>{if(location.hash==='#book'){role='patient';view='book'}render();
+  let cfg=FIREBASE_CONFIG;if(!cfg){try{cfg=JSON.parse(localStorage.getItem('dentalbiz-fb')||'null')}catch(e){cfg=null}}
+  if(cfg){try{db=await loadFB(cfg)}catch(e){db=null;toast('Could not reach Firebase. Saving on this device for now.')}}
+  if(db){firebase.auth().onAuthStateChanged(u=>{if(!signingUp)afterAuth(u)});return}
+  let had=false;try{const d=JSON.parse(localStorage.getItem(LSK)||'null');if(d){had=true;COLS.forEach(c=>{if(Array.isArray(d[c]))S[c]=d[c]})}}catch(e){}
+  if(!had){const d=sample();COLS.forEach(c=>S[c]=d[c]||[])}
+  if(!S.pay.length&&S.staff.some(x=>'rate' in x))S.pay=S.staff.map(x=>({id:x.id,rate:x.rate||0,daily:x.daily||0}));
+  mergePay();
+  mode='local';persist();render()})();
+}
+</script>
+</body>
+</html>
